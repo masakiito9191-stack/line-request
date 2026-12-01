@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>nagi 予約リクエスト</title>
+<meta name="robots" content="noindex">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#F5F6F7;color:#1F2328;font-family:"Hiragino Sans","Noto Sans JP",sans-serif;-webkit-text-size-adjust:100%}
+.head{background:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #E5E7EB}
+.logo{width:36px;height:36px;border-radius:18px;background:#1F2328;color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
+.shop{font-size:15px;font-weight:700}
+.sub{font-size:12px;color:#5B6470}
+main{padding:16px;display:flex;flex-direction:column;gap:14px;max-width:520px;margin:0 auto}
+form{display:flex;flex-direction:column;gap:14px}
+.lead{margin:0;background:#E8F8EE;border-radius:10px;padding:12px 14px;font-size:13px;line-height:1.6;color:#1F5135}
+.card{background:#fff;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px}
+h2{margin:0;font-size:14px;font-weight:700}
+label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:#5B6470}
+.req,.opt{margin-left:6px;font-size:11px;font-weight:400}
+.req{color:#C2410C}.opt{color:#5B6470}
+input,select,textarea{width:100%;min-height:44px;border:1px solid #D0D5DB;border-radius:8px;padding:10px 12px;font-size:16px;font-family:inherit;background:#fff;color:#1F2328}
+textarea{resize:none;line-height:1.6}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.chip span{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid #D0D5DB;border-radius:20px;font-size:14px;color:#1F2328;background:#fff}
+.chip input:checked+span{background:#06C755;border-color:#06C755;color:#fff;font-weight:700}
+.chip input:focus-visible+span{outline:2px solid #0B7A3B;outline-offset:2px}
+.row{display:flex;gap:8px;align-items:center}
+.row .no{width:56px;flex-shrink:0;font-size:13px;color:#5B6470}
+.hint{margin:0;font-size:12px;color:#5B6470;line-height:1.6}
+#saved-hint{color:#0B7A3B}
+.error{margin:0;color:#B42318;font-size:13px}
+.submit{height:52px;border:none;border-radius:26px;background:#06C755;color:#fff;font-size:16px;font-weight:700;font-family:inherit}
+.submit:disabled{opacity:.6}
+.foot{margin:0;font-size:12px;color:#5B6470;text-align:center;line-height:1.6}
+.done p{margin:0;font-size:14px;line-height:1.7}
+</style>
+<script src="https://static.line-scdn.net/liff/edge/2/sdk.js" charset="utf-8"></script>
+</head>
+<body>
+<header class="head">
+  <div class="logo">nagi</div>
+  <div>
+    <div class="shop">nagi</div>
+    <div class="sub">予約リクエスト</div>
+  </div>
+</header>
+
+<main id="form-view">
+  <p class="lead">空き状況を確認して、このトークでお返事します。お返事をもって予約確定です。</p>
+
+  <form id="form" novalidate>
+    <section class="card">
+      <h2>1. お名前・連絡先</h2>
+      <label>お名前<span class="req">必須</span>
+        <input id="name" type="text" autocomplete="name" required>
+      </label>
+      <label>電話番号<span class="req">必須</span>
+        <input id="tel" type="tel" inputmode="tel" autocomplete="tel" required>
+      </label>
+      <p class="hint" id="saved-hint" hidden>前回の入力が入っています</p>
+      <div class="chips" role="radiogroup" aria-label="ご来店">
+        <label class="chip"><input type="radio" name="visit" value="はじめて"><span>はじめて</span></label>
+        <label class="chip"><input type="radio" name="visit" value="2回目以降" checked><span>2回目以降</span></label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. やりたいこと<span class="req">必須</span></h2>
+      <div class="chips" id="menus">
+        <label class="chip"><input type="checkbox" value="カット"><span>カット</span></label>
+        <label class="chip"><input type="checkbox" value="カラー"><span>カラー</span></label>
+        <label class="chip"><input type="checkbox" value="ブリーチ・ハイトーン"><span>ブリーチ・ハイトーン</span></label>
+        <label class="chip"><input type="checkbox" value="パーマ"><span>パーマ</span></label>
+        <label class="chip"><input type="checkbox" value="縮毛矯正・髪質改善"><span>縮毛矯正・髪質改善</span></label>
+        <label class="chip"><input type="checkbox" value="トリートメント"><span>トリートメント</span></label>
+        <label class="chip"><input type="checkbox" value="ヘッドスパ"><span>ヘッドスパ</span></label>
+        <label class="chip"><input type="checkbox" value="ヘアセット"><span>ヘアセット</span></label>
+        <label class="chip"><input type="checkbox" value="相談して決めたい"><span>相談して決めたい</span></label>
+      </div>
+      <p class="hint">クーポンを使いたい方は「ひとこと」にクーポン名をどうぞ。</p>
+    </section>
+
+    <section class="card">
+      <h2><label for="staff">3. 担当者</label><span class="opt">任意</span></h2>
+      <select id="staff">
+        <option>指名なし</option>
+        <option>tomoya（店長）</option>
+        <option>Yukari</option>
+        <option>Sumire</option>
+        <option>Shota（カラーのみ）</option>
+        <option>Masaki（顧客様のみ）</option>
+      </select>
+    </section>
+
+    <section class="card">
+      <h2>4. ご希望の日時</h2>
+      <div class="row"><span class="no">第1希望</span><input id="d1" type="date" aria-label="第1希望日"></div>
+      <div class="row"><span class="no">第2希望</span><input id="d2" type="date" aria-label="第2希望日"></div>
+      <div class="row"><span class="no">第3希望</span><input id="d3" type="date" aria-label="第3希望日"></div>
+      <label>時間帯
+        <select id="time">
+          <option>何時でもOK</option>
+          <option>午前（9〜12時）</option>
+          <option>お昼（12〜15時）</option>
+          <option>夕方（15時〜）</option>
+          <option>時間を指定したい（ひとことに記入）</option>
+        </select>
+      </label>
+      <p class="hint">第1希望は必須です。</p>
+    </section>
+
+    <section class="card">
+      <h2><label for="note">5. ひとこと</label><span class="opt">任意</span></h2>
+      <textarea id="note" rows="3" placeholder="例：前回と同じ感じで / 肩くらいまで切りたい"></textarea>
+    </section>
+
+    <p class="error" id="error" role="alert" hidden></p>
+    <button type="submit" class="submit" id="submit">リクエストを送信</button>
+    <p class="foot">お急ぎの方・当日のご予約はお電話でどうぞ<br>0282-28-7868</p>
+  </form>
+</main>
+
+<main id="done-view" hidden>
+  <div class="card done">
+    <h2>送信しました</h2>
+    <p>空き状況を確認して、お店からこのトークでお返事します。お返事をもって予約確定となります。なりたいイメージの写真があれば、トークに送ってください。</p>
+    <button type="button" class="submit" id="close">トークに戻る</button>
+  </div>
+</main>
+
+<main id="outside-view" hidden>
+  <div class="card done">
+    <h2>LINEアプリから開いてください</h2>
+    <p>このフォームは、nagiの公式LINEのメニューから開いたときに使えます。</p>
+  </div>
+</main>
+
+<script>
+window.REQUEST_CONFIG = {
+  liffId: "2012898721-y5avg3xI",
+  storageKey: "nagi-request-contact",
+  title: "【予約リクエスト】"
+};
+</script>
+<script>
+(function () {
+  var cfg = window.REQUEST_CONFIG;
+  var $ = function (id) { return document.getElementById(id); };
+  var WD = ["日", "月", "火", "水", "木", "金", "土"];
+
+  function show(view) {
+    ["form-view", "done-view", "outside-view"].forEach(function (v) {
+      $(v).hidden = v !== view;
+    });
+  }
+
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+
+  // 日付は今日以降のみ
+  (function () {
+    var t = new Date();
+    var min = t.getFullYear() + "-" + pad(t.getMonth() + 1) + "-" + pad(t.getDate());
+    ["d1", "d2", "d3"].forEach(function (id) { $(id).min = min; });
+  })();
+
+  function fmt(v) {
+    if (!v) return "";
+    var p = v.split("-");
+    var d = new Date(+p[0], +p[1] - 1, +p[2]);
+    return (d.getMonth() + 1) + "/" + d.getDate() + "（" + WD[d.getDay()] + "）";
+  }
+
+  function loadContact() {
+    try {
+      var saved = JSON.parse(localStorage.getItem(cfg.storageKey) || "null");
+      if (saved && saved.name) {
+        $("name").value = saved.name;
+        $("tel").value = saved.tel || "";
+        $("saved-hint").hidden = false;
+      }
+    } catch (e) {}
+  }
+
+  function saveContact(name, tel) {
+    try { localStorage.setItem(cfg.storageKey, JSON.stringify({ name: name, tel: tel })); } catch (e) {}
+  }
+
+  function fail(msg) {
+    var el = $("error");
+    el.textContent = msg;
+    el.hidden = !msg;
+  }
+
+  function buildText() {
+    var name = $("name").value.trim();
+    var tel = $("tel").value.trim();
+    var menus = [];
+    document.querySelectorAll("#menus input:checked").forEach(function (c) { menus.push(c.value); });
+    var visitEl = document.querySelector("input[name=visit]:checked");
+    if (!name) return { error: "お名前を入力してください" };
+    if (!/^[0-9０-９\-－ ]{10,15}$/.test(tel)) return { error: "電話番号を確認してください" };
+    if (!menus.length) return { error: "やりたいことを1つ以上選んでください" };
+    if (!$("d1").value) return { error: "第1希望日を選んでください" };
+    var dates = [];
+    ["d1", "d2", "d3"].forEach(function (id, i) {
+      if ($(id).value) dates.push("第" + (i + 1) + "希望：" + fmt($(id).value));
+    });
+    var note = $("note").value.trim();
+    var text = [
+      cfg.title,
+      "お名前：" + name + (visitEl ? "（" + visitEl.value + "）" : ""),
+      "電話番号：" + tel,
+      "メニュー：" + menus.join("・"),
+      "担当者：" + $("staff").value,
+      dates.join("\n"),
+      "時間帯：" + $("time").value,
+      "ひとこと：" + (note || "なし")
+    ].join("\n");
+    return { text: text, name: name, tel: tel };
+  }
+
+  $("form").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var r = buildText();
+    if (r.error) { fail(r.error); return; }
+    fail("");
+    var btn = $("submit");
+    btn.disabled = true;
+    btn.textContent = "送信中…";
+    liff.sendMessages([{ type: "text", text: r.text }]).then(function () {
+      saveContact(r.name, r.tel);
+      show("done-view");
+    }).catch(function () {
+      fail("送信できませんでした。もう一度お試しいただくか、このトークに直接お送りください。");
+      btn.disabled = false;
+      btn.textContent = "リクエストを送信";
+    });
+  });
+
+  $("close").addEventListener("click", function () { liff.closeWindow(); });
+
+  loadContact();
+
+  liff.init({ liffId: cfg.liffId }).then(function () {
+    if (!liff.isInClient()) show("outside-view");
+  }).catch(function () {
+    show("outside-view");
+  });
+})();
+</script>
+</body>
+</html>
