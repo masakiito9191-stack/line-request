@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gigi × SEAM 取り置き・お取り寄せリクエスト</title>
+<meta name="robots" content="noindex">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#F5F6F7;color:#1F2328;font-family:"Hiragino Sans","Noto Sans JP",sans-serif;-webkit-text-size-adjust:100%}
+.head{background:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #E5E7EB}
+.logo{width:36px;height:36px;border-radius:18px;background:#1F2328;color:#fff;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700}
+.shop{font-size:15px;font-weight:700}
+.sub{font-size:12px;color:#5B6470}
+main{padding:16px;display:flex;flex-direction:column;gap:14px;max-width:520px;margin:0 auto}
+form{display:flex;flex-direction:column;gap:14px}
+.lead{margin:0;background:#E8F8EE;border-radius:10px;padding:12px 14px;font-size:13px;line-height:1.6;color:#1F5135}
+.card{background:#fff;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px}
+h2{margin:0;font-size:14px;font-weight:700}
+label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:#5B6470}
+.req,.opt{margin-left:6px;font-size:11px;font-weight:400}
+.req{color:#C2410C}.opt{color:#5B6470}
+input,select,textarea{width:100%;min-height:44px;border:1px solid #D0D5DB;border-radius:8px;padding:10px 12px;font-size:16px;font-family:inherit;background:#fff;color:#1F2328}
+textarea{resize:none;line-height:1.6}
+.item{display:flex;gap:6px;align-items:center}
+.item .item-name{flex:1;min-width:0}
+.item .item-qty{width:76px;flex-shrink:0}
+.item-del{width:44px;height:44px;flex-shrink:0;border:none;background:none;color:#5B6470;font-size:20px}
+.add{align-self:flex-start;min-height:44px;padding:0 14px;border-radius:22px;border:1.5px dashed #06C755;background:#fff;color:#0B7A3B;font-size:14px;font-family:inherit}
+.hint{margin:0;font-size:12px;color:#5B6470;line-height:1.6}
+#saved-hint{color:#0B7A3B}
+.error{margin:0;color:#B42318;font-size:13px}
+.submit{height:52px;border:none;border-radius:26px;background:#06C755;color:#fff;font-size:16px;font-weight:700;font-family:inherit}
+.submit:disabled{opacity:.6}
+.foot{margin:0;font-size:12px;color:#5B6470;text-align:center}
+.done p{margin:0;font-size:14px;line-height:1.7}
+</style>
+<script src="https://static.line-scdn.net/liff/edge/2/sdk.js" charset="utf-8"></script>
+</head>
+<body>
+<header class="head">
+  <div class="logo">SEAM</div>
+  <div>
+    <div class="shop">Gigi × SEAM</div>
+    <div class="sub">取り置き・お取り寄せリクエスト</div>
+  </div>
+</header>
+
+<main id="form-view">
+  <p class="lead">在庫を確認して、取り置きかお取り寄せかをこのトークでお知らせします。お受け取り・お支払いは店頭です。</p>
+
+  <form id="form" novalidate>
+    <section class="card">
+      <h2>1. お名前・連絡先</h2>
+      <label>お名前<span class="req">必須</span>
+        <input id="name" type="text" autocomplete="name" required>
+      </label>
+      <label>電話番号<span class="req">必須</span>
+        <input id="tel" type="tel" inputmode="tel" autocomplete="tel" required>
+      </label>
+      <p class="hint" id="saved-hint" hidden>前回の入力が入っています</p>
+    </section>
+
+    <section class="card">
+      <h2>2. 商品・個数</h2>
+      <div id="items"></div>
+      <button type="button" class="add" id="add-item">＋ 商品を追加</button>
+      <p class="hint">うろ覚えでも大丈夫です。写真やスクショは送信後にこのトークへどうぞ。</p>
+    </section>
+
+    <section class="card">
+      <h2>3. いつまでに必要ですか？<span class="opt">任意</span></h2>
+      <select id="when" aria-label="いつまでに必要か">
+        <option>特に急ぎません</option>
+        <option>1週間以内</option>
+        <option>日にちを指定したい（ひとことに記入）</option>
+      </select>
+    </section>
+
+    <section class="card">
+      <h2><label for="note">4. ひとこと</label><span class="opt">任意</span></h2>
+      <textarea id="note" rows="2" placeholder="例：おすすめを相談したい"></textarea>
+    </section>
+
+    <p class="error" id="error" role="alert" hidden></p>
+    <button type="submit" class="submit" id="submit">リクエストを送信</button>
+    <p class="foot">お取り置き期間：ご用意できた日から1週間</p>
+  </form>
+</main>
+
+<main id="done-view" hidden>
+  <div class="card done">
+    <h2>送信しました</h2>
+    <p>お店からこのトークでお返事します。写真やスクショがあれば、トークに送ってください。</p>
+    <button type="button" class="submit" id="close">トークに戻る</button>
+  </div>
+</main>
+
+<main id="outside-view" hidden>
+  <div class="card done">
+    <h2>LINEアプリから開いてください</h2>
+    <p>このフォームは、Gigi × SEAMの公式LINEのメニューから開いたときに使えます。</p>
+  </div>
+</main>
+
+<template id="item-tpl">
+  <div class="item">
+    <input class="item-name" type="text" placeholder="例：オージュア クエンチ シャンプー 1L" aria-label="商品名">
+    <select class="item-qty" aria-label="個数">
+      <option>1</option><option>2</option><option>3</option><option>4</option><option>5以上</option>
+    </select>
+    <button type="button" class="item-del" aria-label="この商品を削除">×</button>
+  </div>
+</template>
+
+<script>
+window.REQUEST_CONFIG = {
+  liffId: "LIFF_ID_HERE",
+  storageKey: "seam-request-contact",
+  title: "【取り置き・お取り寄せリクエスト】"
+};
+</script>
+<script>
+(function () {
+  var cfg = window.REQUEST_CONFIG;
+  var $ = function (id) { return document.getElementById(id); };
+  var itemsBox = $("items");
+  var tpl = $("item-tpl");
+
+  function show(view) {
+    ["form-view", "done-view", "outside-view"].forEach(function (v) {
+      $(v).hidden = v !== view;
+    });
+  }
+
+  function addItem() {
+    var node = tpl.content.firstElementChild.cloneNode(true);
+    node.querySelector(".item-del").addEventListener("click", function () {
+      if (itemsBox.children.length > 1) node.remove();
+      else node.querySelector(".item-name").value = "";
+    });
+    itemsBox.appendChild(node);
+    return node;
+  }
+
+  function loadContact() {
+    try {
+      var saved = JSON.parse(localStorage.getItem(cfg.storageKey) || "null");
+      if (saved && saved.name) {
+        $("name").value = saved.name;
+        $("tel").value = saved.tel || "";
+        $("saved-hint").hidden = false;
+      }
+    } catch (e) {}
+  }
+
+  function saveContact(name, tel) {
+    try { localStorage.setItem(cfg.storageKey, JSON.stringify({ name: name, tel: tel })); } catch (e) {}
+  }
+
+  function fail(msg) {
+    var el = $("error");
+    el.textContent = msg;
+    el.hidden = !msg;
+  }
+
+  function buildText() {
+    var name = $("name").value.trim();
+    var tel = $("tel").value.trim();
+    var lines = [];
+    itemsBox.querySelectorAll(".item").forEach(function (row) {
+      var n = row.querySelector(".item-name").value.trim();
+      if (n) lines.push("・" + n + " ×" + row.querySelector(".item-qty").value);
+    });
+    if (!name) return { error: "お名前を入力してください" };
+    if (!/^[0-9０-９\-－ ]{10,15}$/.test(tel)) return { error: "電話番号を確認してください" };
+    if (!lines.length) return { error: "商品を1つ以上入力してください" };
+    var note = $("note").value.trim();
+    var text = [
+      cfg.title,
+      "お名前：" + name,
+      "電話番号：" + tel,
+      "商品：",
+      lines.join("\n"),
+      "いつまでに：" + $("when").value,
+      "ひとこと：" + (note || "なし")
+    ].join("\n");
+    return { text: text, name: name, tel: tel };
+  }
+
+  $("add-item").addEventListener("click", function () {
+    addItem().querySelector(".item-name").focus();
+  });
+
+  $("form").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var r = buildText();
+    if (r.error) { fail(r.error); return; }
+    fail("");
+    var btn = $("submit");
+    btn.disabled = true;
+    btn.textContent = "送信中…";
+    liff.sendMessages([{ type: "text", text: r.text }]).then(function () {
+      saveContact(r.name, r.tel);
+      show("done-view");
+    }).catch(function () {
+      fail("送信できませんでした。もう一度お試しいただくか、このトークに直接お送りください。");
+      btn.disabled = false;
+      btn.textContent = "リクエストを送信";
+    });
+  });
+
+  $("close").addEventListener("click", function () { liff.closeWindow(); });
+
+  addItem();
+  loadContact();
+
+  liff.init({ liffId: cfg.liffId }).then(function () {
+    if (!liff.isInClient()) show("outside-view");
+  }).catch(function () {
+    show("outside-view");
+  });
+})();
+</script>
+</body>
+</html>
