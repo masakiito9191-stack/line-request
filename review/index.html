@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>口コミのお願い</title>
+<meta name="robots" content="noindex">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#F5F6F7;color:#1F2328;font-family:"Hiragino Sans","Noto Sans JP",sans-serif;-webkit-text-size-adjust:100%}
+.head{background:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #E5E7EB}
+.logo{min-width:36px;height:36px;padding:0 6px;border-radius:18px;background:#1F2328;color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
+.shop{font-size:15px;font-weight:700}
+.sub{font-size:12px;color:#5B6470}
+main{padding:16px;display:flex;flex-direction:column;gap:14px;max-width:520px;margin:0 auto}
+.card{background:#fff;border-radius:12px;padding:18px 16px}
+.thanks{text-align:center}
+.stars{font-size:26px;letter-spacing:4px;color:#E8A317}
+.thanks h1{margin:8px 0 6px;font-size:16px}
+.thanks p{margin:0;font-size:13px;line-height:1.7;color:#5B6470}
+h2{margin:0 0 10px;font-size:14px}
+ul{margin:0;padding-left:1.2em;font-size:14px;line-height:1.9}
+.ex{border-top:1px solid #EEF0F2;margin-top:14px;padding-top:12px}
+.ex-label{font-size:12px;color:#5B6470;margin-bottom:8px}
+.ex div.q{font-size:13px;background:#F5F6F7;border-radius:8px;padding:9px 12px;color:#3A4048;margin-bottom:6px;-webkit-user-select:none;user-select:none}
+.note{margin:10px 0 0;font-size:12px;color:#5B6470}
+.btn{display:flex;align-items:center;justify-content:center;height:54px;border-radius:27px;background:#06C755;color:#fff;font-size:16px;font-weight:700;text-decoration:none}
+.foot{margin:0;font-size:12px;color:#5B6470;text-align:center}
+</style>
+</head>
+<body>
+<header class="head">
+  <div class="logo" id="logo">Gigi</div>
+  <div>
+    <div class="shop" id="shop">Gigi</div>
+    <div class="sub">口コミのお願い</div>
+  </div>
+</header>
+
+<main id="view">
+  <section class="card thanks">
+    <div class="stars" aria-hidden="true">★★★★★</div>
+    <h1>ご来店ありがとうございました</h1>
+    <p>感想をGoogleに書いていただけると、<br>とても励みになります。</p>
+  </section>
+
+  <section class="card">
+    <h2>こんなことを書いてもらえると嬉しいです</h2>
+    <ul>
+      <li>受けたメニュー（カラー、縮毛矯正など）</li>
+      <li>仕上がりの感想</li>
+      <li>スタッフの対応や、お店の雰囲気</li>
+    </ul>
+    <div class="ex">
+      <div class="ex-label">書き出しの例</div>
+      <div id="examples"></div>
+    </div>
+    <p class="note">ひとことだけでも大丈夫です。</p>
+  </section>
+
+  <a class="btn" id="go" href="#">Googleで口コミを書く</a>
+  <p class="foot">ボタンを押すと、星を付ける画面が開きます</p>
+</main>
+
+<main id="notfound" hidden>
+  <section class="card"><h2>ページが見つかりません</h2><p class="note">お店の公式LINEのメニューから開いてください。</p></section>
+</main>
+
+<script>
+var STORES = {
+  gigi: {
+    name: "Gigi", logo: "Gigi",
+    placeId: "ChIJ2XaIw1VGH2ARklx7brK3TmQ",
+    examples: ["白髪ぼかしハイライトにしてもらい…", "カットだけでしたが、丁寧に…", "落ち着いた雰囲気で、ゆっくり…"]
+  },
+  cheek: {
+    name: "Gigi cheek", logo: "cheek",
+    placeId: "ChIJH0U5tyRHH2ARNTpkgHEAwUc",
+    examples: ["透明感のあるカラーにしてもらい…", "髪質に合わせて、似合うスタイルを…", "急な予約でしたが…"]
+  },
+  nagi: {
+    name: "nagi", logo: "nagi",
+    placeId: "ChIJfbLRKgBHH2ARBFR59CB0vPM",
+    examples: ["ブリーチなしでも透明感が出て…", "うねりが気になっていたので縮毛矯正を…", "初めてでしたが、カウンセリングが丁寧で…"]
+  },
+  interpark: {
+    name: "Gigi interpark", logo: "Gigi",
+    placeId: "ChIJc1Ip141dH2ARHCWX3zkYHC4",
+    examples: ["ハイトーンカラーにしてもらい…", "髪質改善ストレートで、くせが…", "買い物のついでに寄れて…"]
+  },
+  utsunomiya: {
+    name: "Gigi 宇都宮", logo: "Gigi",
+    placeId: "ChIJOefM8rVnH2ARHyqv3Jc4JzU",
+    examples: ["白髪が気になっていたので…", "ヘッドスパが気持ちよくて…", "駐車場が広くて通いやすく…"]
+  },
+  yunica: {
+    name: "yunica", logo: "yunica",
+    placeId: "ChIJo4xaMQBnH2ARa6KHNqJyL-U",
+    examples: ["半個室で落ち着けて…", "女性専用なので気兼ねなく…", "ショートにしたくて相談したら…"]
+  }
+};
+
+(function () {
+  var key = (new URLSearchParams(location.search).get("s") || "").toLowerCase();
+  var st = STORES[key];
+  if (!st) {
+    document.getElementById("view").hidden = true;
+    document.getElementById("notfound").hidden = false;
+    return;
+  }
+  document.title = st.name + "｜口コミのお願い";
+  document.getElementById("shop").textContent = st.name;
+  document.getElementById("logo").textContent = st.logo;
+  var box = document.getElementById("examples");
+  st.examples.forEach(function (t) {
+    var d = document.createElement("div");
+    d.className = "q";
+    d.textContent = "「" + t + "」";
+    box.appendChild(d);
+  });
+  document.getElementById("go").href =
+    "https://search.google.com/local/writereview?placeid=" + encodeURIComponent(st.placeId);
+})();
+</script>
+</body>
+</html>
