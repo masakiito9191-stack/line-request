@@ -63,7 +63,7 @@ const SCENTS = {
 
 // c=悩み, t=太さ(thin/thick/any), col=カラー(none/color/bleach/any), f=仕上がり(moist/smooth/any)
 const P = [
- {id:'P01',brand:'CASANE',line:'CASANE',s:'シャンプー 01',tr:'トリートメント 02',ob:'ヘアエマルジョン 03',alt:'オージュア クエンチ セラム',why:'洗いながら補修し、5種のセラミドでうるおいとまとまりを補います。うねり・広がり・毛先のパサつきに。',scent:'ネロリ（03はホワイトティー）',sc:'yasashii',c:['uneri','pasa'],t:'thick',col:'color',f:'moist'},
+ {id:'P01',brand:'CASANE',line:'CASANE',s:'シャンプー 01',tr:'トリートメント 02',ob:'ヘアエマルジョン 03',alt:'オージュア クエンチ セラム',why:'洗いながら補修し、5種のセラミドでうるおいとまとまりを補います。うねり・広がり・毛先のパサつきに。',scent:'ネロリ（03はホワイトティー）',sc:'yasashii',sc2:'savon',c:['uneri','pasa'],t:'thick',col:'color',f:'moist'},
  {id:'P02',brand:'オージュア',line:'クエンチ',s:'クエンチ シャンプー モイスト',tr:'クエンチ ヘアトリートメント モイスト',ob:'クエンチ セラム',alt:'CASANE ヘアエマルジョン 03',why:'カラーやパーマでパサつく髪に、たっぷり水分を保持します。',scent:'牡丹のイメージ',sc:'yasashii',c:['pasa','damage'],t:'thin',col:'color',f:'moist'},
  {id:'P03',brand:'バイカルテ',line:'バイカルテ（FH+ / SS+）',s:'リペアシャンプー FH+',tr:'セラムトリートメント SS+',ob:'エッセンスオイル',alt:'CASANE ヘアエマルジョン 03',why:'FH+は細くやわらかい髪向け、SS+はさらさらの指通りに。',scent:'洋梨＆フリージア／カシス＆ローズ',sc:'fruity',c:['damage','pasa','karamari'],t:'thin',col:'color',f:'smooth'},
  {id:'P04',brand:'オージュア',line:'リペアリティ',s:'リペアリティ シャンプー',tr:'リペアリティ ヘアトリートメント',ob:'リペアリティ スーペリアエッセンス',alt:'リケラ リケラエマルジョン',why:'スカスカ・ゴワつく髪を、内側から詰まった感のある髪へ。ブリーチを楽しむ方に。',scent:'花車のイメージ',sc:'yasashii',c:['high'],t:'any',col:'bleach',f:'moist'},
@@ -78,7 +78,7 @@ const P = [
  {id:'P13',brand:'ケラスターゼ',line:'クロノロジスト',s:'CH バン クロノロジスト R',tr:'CH マスク クロノロジスト R',ob:'CH ユイル クロノロジスト N',alt:'CASANE ヘアエマルジョン 03',why:'ケラスターゼの最高峰。頭皮から毛先まで包括的にケア。',scent:'フローラルシプレー',sc:'hanayaka',c:['aging','tsuya'],t:'thick',col:'any',f:'moist'},
  {id:'P14',brand:'ケラスターゼ',line:'クロマアブソリュ',s:'CA バン クロマプロテクト',tr:'CA マスク クロマフィラー',ob:'CA ユイル シカグロス',alt:'CASANE ヘアエマルジョン 03',why:'すべてのカラーヘアに。色持ちとツヤを、軽やかな仕上がりで。',scent:'ネロリ＆カルダモン',sc:'yasashii',c:['color'],t:'any',col:'color',f:'smooth'},
  {id:'P15',brand:'グローバルミルボン',line:'カラープリザーブ',s:'カラープリザーブ シャンプー',tr:'カラープリザーブ トリートメント',ob:'カラープリザーブ プライマー',alt:'CASANE ヘアエマルジョン 03',why:'ヘアカラーの褪色を少なく、みずみずしいツヤへ。',scent:'クランベリー＆ピンクデイジー',sc:'fruity',c:['color'],t:'any',col:'color',f:'moist'},
- {id:'P16',brand:'サブリミック',line:'アクアインテンシブ',s:'アクアインテンシブ シャンプー',tr:'アクアインテンシブ トリートメント',ob:'CASANE ヘアエマルジョン 03',alt:'アクアインテンシブ マスク（週1〜2回）',why:'乾燥した髪を、うるおいで満たしてしなやかに。',scent:'白いブーケのような清潔感のある香り',sc:'yasashii',c:['pasa'],t:'any',col:'none',f:'moist'},
+ {id:'P16',brand:'サブリミック',line:'アクアインテンシブ',s:'アクアインテンシブ シャンプー',tr:'アクアインテンシブ トリートメント',ob:'CASANE ヘアエマルジョン 03',alt:'アクアインテンシブ マスク（週1〜2回）',why:'乾燥した髪を、うるおいで満たしてしなやかに。',scent:'白いブーケのような清潔感のある香り',sc:'yasashii',sc2:'savon',c:['pasa'],t:'any',col:'none',f:'moist'},
  {id:'P17',brand:'システムプロフェッショナル',line:'ハイドレイト',s:'ハイドレイト シャンプー',tr:'ハイドレイト コンディショナー',ob:'ハイドレイト クエンチングミスト',alt:'リケラ リケラミスト',why:'乾燥した髪にうるおいを与えるシリーズです。',scent:'フローラル＆アンバー',sc:'hanayaka',c:['pasa'],t:'any',col:'none',f:'smooth'},
  {id:'P18',brand:'グローバルミルボン',line:'イルミネイティング グロー',s:'イルミネイティング グロー シャンプー',tr:'イルミネイティング グロー トリートメント',ob:'イルミネイティング グロー オイル',alt:'CASANE ヘアエマルジョン 03',why:'輝きとなめらかさを求める髪に。プレミアムライン。',scent:'ジャスミンサンバック',sc:'hanayaka',c:['tsuya','karamari'],t:'any',col:'any',f:'smooth'},
  {id:'P19',brand:'TOKIO',line:'TOKIO IE プラチナム',s:'TOKIO IE プラチナム シャンプー',tr:'TOKIO IE プラチナム トリートメント',ob:'CASANE ヘアエマルジョン 03',alt:'リケラ リケラエマルジョン',why:'ダメージによるごわつきに。軽さとしっとり感の両立。',scent:'レモングラス',sc:'citrus',c:['high','damage'],t:'any',col:'bleach',f:'moist'},
@@ -163,11 +163,11 @@ function scoreHair(p){
   return s;
 }
 function scoreScent(p){
-  if(p.sc!==ans.sc) return -99;
+  let base=0; if(p.sc!==ans.sc){ if(p.sc2===ans.sc) base=-1; else return -99; }
   const keys=CONCERNS_SHORT.find(x=>x[0]===ans.c)[2];
   let best=-1;
   keys.forEach(k=>{const i=p.c.indexOf(k); if(i>=0) best=Math.max(best,10-i*2);});
-  return best<0?0:best;
+  return (best<0?0:best)+base;
 }
 
 function card(p,main){
@@ -189,6 +189,7 @@ function card(p,main){
 function result(){
   const f=mode==='hair'?scoreHair:scoreScent;
   const ranked=P.map(p=>({p,s:f(p)})).filter(x=>x.s>-99).sort((a,b)=>b.s-a.s);
+  if(mode==='scent'&&ranked.length<2){const near={savon:'yasashii',citrus:'fruity',fruity:'yasashii',yasashii:'hanayaka',hanayaka:'yasashii'}[ans.sc];const keys=CONCERNS_SHORT.find(x=>x[0]===ans.c)[2];const extra=P.filter(p=>p.sc===near&&!ranked.some(r=>r.p===p)).map(p=>({p,s:Math.max(...keys.map(k=>{const i=p.c.indexOf(k);return i<0?-1:10-i*2;}))})).sort((a,b)=>b.s-a.s);if(extra[0])ranked.push(extra[0]);}
   const top=ranked[0]&&ranked[0].p, sub=ranked[1]&&ranked[1].p;
   if(!top){ app.innerHTML=`<div class="card"><h2>ぴったりの商品が見つかりませんでした</h2><p>スタッフが直接ご提案します。下のボタンからご相談ください。</p></div>`+buttons(null); bind(); return; }
   const text=`【ヘアケア診断の結果】\n${top.brand} ${top.line}\n・シャンプー：${top.s}\n・トリートメント：${top.tr}\n・アウトバス：${top.ob}\n\nこの商品について相談したいです。`;
