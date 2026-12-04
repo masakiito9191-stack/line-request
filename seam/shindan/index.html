@@ -310,13 +310,12 @@ const STORES = {
  gigi:{name:'Gigi 栃木本店',url:HPB('357646')},
  cheek:{name:'Gigi cheek',url:HPB('563190')},
  nagi:{name:'Gigi nagi',url:HPB('752058')},
- interpark:{name:'Gigi interpark',url:HPB('764427')},
  koti:{name:'Gigi koti',url:HPB('836376')},
  utsunomiya:{name:'Gigi 宇都宮',url:HPB('453185')},
  yunica:{name:'yunica',url:HPB('755540')}
 };
-const ALL = ['seam','gigi','cheek','nagi','interpark','utsunomiya','yunica','koti'];
-const BRAND_STORES = {'CASANE':ALL,'髪にドラマを。':ALL,'オージュア':['seam','nagi','interpark'],'バイカルテ':['gigi','cheek','interpark','utsunomiya','yunica'],'グローバルミルボン':['seam','interpark','utsunomiya'],'ケラスターゼ':['seam','interpark'],'サブリミック':['seam','interpark'],'システムプロフェッショナル':['seam','interpark'],'TOKIO':['interpark'],'リケラ':['seam'],'COTA':['yunica'],'エクラリティ':['cheek','koti'],'リプター':['gigi','utsunomiya']};
+const ALL = ['seam','gigi','cheek','nagi','utsunomiya','yunica','koti'];
+const BRAND_STORES = {'CASANE':ALL,'髪にドラマを。':ALL,'オージュア':['seam','nagi'],'バイカルテ':['seam','gigi','cheek','utsunomiya','yunica'],'グローバルミルボン':['seam','utsunomiya'],'ケラスターゼ':['seam'],'サブリミック':['seam'],'システムプロフェッショナル':['seam'],'TOKIO':['seam'],'リケラ':['seam'],'COTA':['yunica'],'エクラリティ':['cheek','koti'],'リプター':['gigi','utsunomiya']};
 function storesHTML(brands){
   const map={};
   [...new Set(brands.filter(Boolean))].forEach(b=>(BRAND_STORES[b]||['seam']).forEach(id=>{(map[id]=map[id]||[]).push(b);}));
