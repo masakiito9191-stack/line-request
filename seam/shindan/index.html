@@ -10,45 +10,55 @@
 <style>
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;background:#F4F1ED;color:#2B2826;font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif;-webkit-text-size-adjust:100%}
-.head{background:#fff;padding:16px 20px;display:flex;align-items:baseline;gap:14px;border-bottom:1px solid #E9E5E0}
-.logo{font:500 24px/1 "Jost",sans-serif;letter-spacing:.02em;color:#2B2826}
-.shop{font:500 10px/1 "Jost",sans-serif;letter-spacing:.24em;color:#78726C;text-transform:uppercase}
-.sub{display:none}
-main{padding:20px 16px 40px;display:flex;flex-direction:column;gap:12px;max-width:520px;margin:0 auto}
-.card{background:#fff;border-radius:4px;padding:24px 20px;display:flex;flex-direction:column;gap:14px}
-.en{font:500 11px/1 "Jost",sans-serif;letter-spacing:.24em;color:#78726C;text-transform:uppercase}
-h1{margin:0;font-size:24px;font-weight:500;line-height:1.5;letter-spacing:.06em}
-h2{margin:0;font-size:16px;font-weight:500;line-height:1.6;letter-spacing:.04em}
-p{margin:0;font-size:13px;line-height:1.9;color:#5B5650}
-.progress{height:2px;background:#E9E5E0;overflow:hidden}
-.progress i{display:block;height:100%;background:#2B2826;transition:width .25s}
-.step{font:500 11px/1.4 "Jost","Zen Kaku Gothic New",sans-serif;letter-spacing:.12em;color:#78726C}
-.opts{display:flex;flex-direction:column;gap:8px}
-.opt{width:100%;min-height:54px;border:1px solid #E9E5E0;border-radius:4px;background:#fff;padding:14px 16px;text-align:left;font-size:15px;color:#2B2826;font-family:inherit;display:flex;flex-direction:column;gap:3px;cursor:pointer;transition:background .15s,border-color .15s}
-.opt small{font-size:12px;color:#78726C}
-.opt:hover{border-color:#CFC8C0}
+body{margin:0;background:#fff;color:#2B2826;font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif;-webkit-text-size-adjust:100%}
+.head{padding:18px 24px;display:flex;align-items:center;justify-content:space-between}
+.logo{font:500 26px/1 "Jost",sans-serif;letter-spacing:.02em;color:#2B2826}
+main{padding:0 24px 56px;display:flex;flex-direction:column;max-width:520px;margin:0 auto}
+.card{padding:32px 0;display:flex;flex-direction:column;gap:16px;border-top:1px solid #EEE9E3}
+.card:first-child{border-top:0;padding-top:16px}
+.hero-ill{margin:0 -24px 8px;background:#F4F1ED;display:flex;justify-content:center;align-items:flex-end;height:220px;overflow:hidden}
+.hero-ill svg{width:340px;height:220px;display:block}
+.pill{align-self:flex-start;background:#06C755;color:#fff;font-size:13px;font-weight:700;letter-spacing:.1em;padding:6px 14px;border-radius:999px}
+.en{font:500 12px/1 "Jost",sans-serif;letter-spacing:.2em;color:#9A938C;text-transform:uppercase}
+h1{margin:0;font-size:32px;font-weight:700;line-height:1.4;letter-spacing:.04em}
+h2{margin:0;font-size:21px;font-weight:700;line-height:1.5;letter-spacing:.04em}
+p{margin:0;font-size:14px;line-height:1.9;color:#5B5650}
+.progress{height:3px;background:#EEE9E3;border-radius:2px;overflow:hidden}
+.progress i{display:block;height:100%;background:#06C755;transition:width .25s}
+.step{font:500 13px/1.4 "Jost","Zen Kaku Gothic New",sans-serif;letter-spacing:.14em;color:#9A938C}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{width:100%;min-height:60px;border:1.5px solid #E6E0D9;border-radius:14px;background:#fff;padding:16px 18px;text-align:left;font-size:16px;font-weight:500;color:#2B2826;font-family:inherit;display:flex;flex-direction:column;gap:4px;cursor:pointer;transition:background .15s,border-color .15s}
+.opt small{font-size:12.5px;font-weight:400;color:#8A837C}
+.opt:hover{border-color:#2B2826}
 .opt:active{background:#F4F1ED}
-.big{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.big .opt{min-height:112px;align-items:center;justify-content:center;text-align:center;font-weight:500;gap:10px;background:#F4F1ED;border-color:#F4F1ED}
-.big .opt .en{font-size:13px;color:#2B2826}
-.back{background:none;border:0;color:#78726C;font-size:13px;padding:6px 0;text-align:left;font-family:inherit;cursor:pointer}
-.brand{font:500 11px/1.4 "Jost","Zen Kaku Gothic New",sans-serif;color:#78726C;letter-spacing:.12em}
-.line{font-size:20px;font-weight:700;line-height:1.5;letter-spacing:.02em}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.big .opt{min-height:170px;align-items:center;justify-content:center;text-align:center;font-size:16px;font-weight:700;gap:12px;background:#F4F1ED;border-color:#F4F1ED;border-radius:18px}
+.big .opt svg{width:76px;height:76px;display:block}
+.back{background:none;border:0;color:#8A837C;font-size:14px;padding:8px 0;text-align:left;font-family:inherit;cursor:pointer}
+.brand{font:500 12px/1.4 "Jost","Zen Kaku Gothic New",sans-serif;color:#8A837C;letter-spacing:.12em}
+.line{font-size:22px;font-weight:700;line-height:1.5;letter-spacing:.02em}
 .tag{display:inline-block;font-size:12px;padding:4px 12px;border-radius:999px;background:#F4F1ED;color:#5B5650;margin-right:6px}
 .items{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none}
-.items li{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.6}
-.items b{flex:0 0 96px;font-size:12px;color:#78726C;font-weight:400;padding-top:2px}
-.reason{background:#F4F1ED;border-radius:4px;padding:12px 14px;font-size:13px;line-height:1.9}
-.note{font-size:12px;color:#78726C;line-height:1.8}
-.btn{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:999px;font-size:14px;font-weight:500;letter-spacing:.06em;text-decoration:none;border:0;font-family:inherit;cursor:pointer;width:100%}
+.items li{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.6}
+.items b{flex:0 0 100px;font-size:12px;color:#8A837C;font-weight:400;padding-top:3px}
+.reason{background:#F4F1ED;border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.9}
+.note{font-size:12px;color:#8A837C;line-height:1.8}
+.btn{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:999px;font-size:15px;font-weight:700;letter-spacing:.06em;text-decoration:none;border:0;font-family:inherit;cursor:pointer;width:100%}
 .btn.primary{background:#06C755;color:#fff}
 .btn.dark{background:#2B2826;color:#fff}
-.btn.ghost{background:#fff;color:#2B2826;border:1px solid #E9E5E0}
-.alt{border-top:1px solid #E9E5E0;padding-top:14px}
-.alt .line{font-size:16px}
-.opt.row{flex-direction:row;justify-content:space-between;align-items:center;min-height:52px;font-size:14px}
-.opt.row span{color:#A8A19A;font-size:16px}
+.btn.ghost{background:#fff;color:#2B2826;border:1.5px solid #E6E0D9}
+.alt{border-top:1px solid #EEE9E3;padding-top:16px}
+.alt .line{font-size:17px}
+.opt.row{flex-direction:row;justify-content:flex-start;align-items:center;gap:14px;min-height:72px}
+.opt.row svg{width:40px;height:40px;flex:0 0 40px}
+.opt.row .ar{margin-left:auto;color:#B5AEA7;font-size:18px}
+.hero-ph{margin:0 -24px 6px;height:240px;overflow:hidden;background:#F4F1ED}
+.hero-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.big .opt{padding:0;overflow:hidden;justify-content:flex-start;gap:0;background:#F4F1ED}
+.big .opt img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.big .opt .lb{padding:14px 8px 16px}
+.opt.row img{width:52px;height:52px;flex:0 0 52px;border-radius:10px;object-fit:cover}
+.ph{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;display:block;margin-bottom:6px}
 </style>
 </head>
 <body>
@@ -141,6 +151,8 @@ const SCENT_Q = [
 const OB_Q = [HAIR_Q[0], HAIR_Q[1], HAIR_Q[3]];
 const MODE_LABEL = {hair:'髪質から選ぶ',scent:'香りから選ぶ',st:'シャンプー・トリートメントを探す',ob:'アウトバスを探す'};
 
+const PHOTO={"CASANE":"casane","バイカルテ":"bykarte","COTA":"cota","オージュア":"aujua","ケラスターゼ":"kerastase","サブリミック":"sublimic","システムプロフェッショナル":"system","TOKIO":"tokio","髪にドラマを。":"tsururin"};
+const phImg=b=>PHOTO[b]?`<img class="ph" src="img/${PHOTO[b]}.webp" alt="">`:'';
 let mode=null, step=0, ans={};
 const app=document.getElementById('app');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -148,20 +160,21 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 function start(){
   mode=null;step=0;ans={};
   app.innerHTML=`<div class="card">
-    <div class="en">Hair Care Diagnosis</div>
+    <div class="hero-ph"><img src="img/casane-hero.webp" alt="CASANE"></div>
+    <span class="pill">簡単1分</span>
     <h1>あなたに合う<br>ヘアケア診断</h1>
-    <p>いくつかの質問に答えるだけで、Gigiグループの各店舗で購入できるヘアケアの中からおすすめをご提案します。</p>
+    <p>いくつかの質問に答えるだけで、Gigiグループで買えるヘアケアの中からおすすめをご提案します。</p>
   </div>
-  <div class="card"><div class="en">01 — Set</div><h2>悩みに合うヘアケアをまとめて診断</h2>
-    <p>シャンプー・トリートメント・アウトバスをまとめてご提案します。</p>
+  <div class="card"><h2>まとめて診断する</h2>
+    <p>シャンプー・トリートメント・アウトバスをセットでご提案します。</p>
     <div class="big">
-      <button class="opt" data-m="hair"><span class="en">Hair</span>髪質から選ぶ</button>
-      <button class="opt" data-m="scent"><span class="en">Scent</span>香りから選ぶ</button>
+      <button class="opt" data-m="hair"><img src="img/cota.webp" alt=""><span class="lb">髪質から選ぶ</span></button>
+      <button class="opt" data-m="scent"><img src="img/bykarte.webp" alt=""><span class="lb">香りから選ぶ</span></button>
     </div></div>
-  <div class="card"><div class="en">02 — Item</div><h2>悩みに合うアイテムを探す</h2>
+  <div class="card"><h2>アイテムを探す</h2>
     <div class="opts">
-      <button class="opt row" data-m="st">シャンプー・トリートメント<span>›</span></button>
-      <button class="opt row" data-m="ob">アウトバス（洗い流さないトリートメント）<span>›</span></button>
+      <button class="opt row" data-m="st"><img src="img/tsururin.webp" alt="">シャンプー・トリートメント<span class="ar">›</span></button>
+      <button class="opt row" data-m="ob"><img src="img/system.webp" alt="">アウトバス（洗い流さないトリートメント）<span class="ar">›</span></button>
     </div></div>`;
   app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;render();});
   scrollTo(0,0);
@@ -249,6 +262,7 @@ function pickOB(p){
 function card(p,main,ob){
   if(!main) return `<div class="alt"><div class="brand">${esc(p.brand)}</div><div class="line">${esc(p.line)}</div><p>${esc(p.why)}（香り：${esc(p.scent)}）</p></div>`;
   return `<div>
+    ${phImg(p.brand)}
     <div class="step">シャンプー・トリートメント</div>
     <div class="brand">${esc(p.brand)}</div>
     <div class="line">${esc(p.line)}</div>
@@ -275,6 +289,7 @@ function obResult(){
     <div class="step">診断結果</div>
     <h2>あなたにおすすめのアウトバス</h2>
     <div>
+      ${phImg(ob.top.brand)}
       <div class="line">${esc(ob.top.name)}</div>
       ${ob.top.scent?`<div><span class="tag">香り：${esc(ob.top.scent)}</span></div>`:''}
       <div class="reason">${esc(ob.top.why)}</div>
