@@ -115,7 +115,7 @@ const P = [
  {id:'P30',brand:'COTA',line:'コタ アイ ケア 5',s:'アイ ケア シャンプー 5',tr:'アイ ケア トリートメント 5',ob:'',alt:'',why:'パサつきやすい髪を、みずみずしい髪に。',scent:'ジャスミン',sc:'hanayaka',c:['pasa','damage','tsuya'],t:'any',col:'any',f:'smooth'},
  {id:'P31',brand:'COTA',line:'コタ アイ ケア 7',s:'アイ ケア シャンプー 7',tr:'アイ ケア トリートメント 7',ob:'',alt:'',why:'広がりやすい髪を、しっとりまとまる髪に。',scent:'フルーティローズブーケ',sc:'fruity',c:['uneri','pasa','aging'],t:'any',col:'any',f:'moist'},
  {id:'P32',brand:'COTA',line:'コタ アイ ケア 9',s:'アイ ケア シャンプー 9',tr:'アイ ケア トリートメント 9',ob:'',alt:'',why:'シリーズで一番しっとりした仕上がり。太くて多い髪、傷みが気になる髪に。',scent:'ローズ',sc:'hanayaka',c:['uneri','damage','high'],t:'thick',col:'any',f:'moist'},
- {id:'P39',brand:'COTA',line:'コタ クチュール',s:'コタクチュール シャンプー',tr:'コタクチュール トリートメント',ob:'コタクチュール ベース',alt:'',why:'豊かな泡でやさしく洗いながら補修・保湿し、うるおいを閉じ込めて輝く髪へ。ツヤとまとまりがほしい髪に。',scent:'',sc:null,c:['damage','aging','tsuya'],t:'thick',col:'any',f:'moist'},
+ {id:'P39',brand:'COTA',line:'コタ クチュール',s:'コタクチュール シャンプー',tr:'コタクチュール トリートメント',ob:'コタクチュール ベース',alt:'',why:'豊かな泡でやさしく洗いながら補修・保湿し、うるおいを閉じ込めて輝く髪へ。シルキー・フランネル・ベルベットの3種から、髪に合わせて店頭で選びます。',scent:'クラッシーブーケ（ブルーローズ・イリス・ジャスミン）',sc:'hanayaka',c:['damage','aging','tsuya'],t:'thick',col:'any',f:'moist'},
  {id:'P33',brand:'エクラリティ',line:'エクラリティ CXグロウ',s:'CXグロウ シャンプー',tr:'CXグロウ トリートメント',ob:'',alt:'',why:'ふにゃっとした軟毛や絡まりやすい細毛を、毛先までハリとツヤのあるサラサラヘアに。',scent:'アイリスとペアー（洋梨）を基調とした瑞々しい香り',sc:'fruity',c:['volume','karamari','tsuya'],t:'thin',col:'any',f:'smooth'},
  {id:'P34',brand:'エクラリティ',line:'エクラリティ HXモイスチャー',s:'HXモイスチャー シャンプー',tr:'HXモイスチャー トリートメント',ob:'',alt:'',why:'ゴワついた髪にうるおいを与え、毛先まで広がりを抑えたしっとりやわらかな髪に。',scent:'アイリスとペアー（洋梨）を基調とした瑞々しい香り',sc:'fruity',c:['pasa','uneri','heat'],t:'thick',col:'any',f:'moist'},
  {id:'P35',brand:'エクラリティ',line:'エクラリティ フォーブリーチ',s:'フォーブリーチ シャンプー',tr:'フォーブリーチ トリートメント',ob:'',alt:'',why:'ブリーチした髪に。カラーを保ちつつ、ツヤやかでしっとりした髪に。',scent:'アイリスとペアー（洋梨）を基調とした瑞々しい香り',sc:'fruity',c:['high','hightone','color'],t:'any',col:'bleach',f:'moist'},
@@ -232,7 +232,7 @@ const OBS = [
  {name:'いるかのせなか。CMCミルク',brand:'髪にドラマを。',type:'ミルク',c:['pasa','damage','high','heat'],t:'any',f:'moist',sc:'savon',scent:'ティーサボン',why:'髪の内部から保湿する美容ミルク。'}
 ];
 OBS.push(
- {name:'コタクチュール ベース',brand:'COTA',type:'ベース',c:['tsuya','pasa','damage','aging'],t:'any',f:'moist',sc:null,scent:'',why:'髪をうるおいで満たし、ツヤのある髪へ導くハイブリッド処方のベース。'},
+ {name:'コタクチュール ベース',brand:'COTA',type:'ベース',c:['tsuya','pasa','damage','aging'],t:'any',f:'moist',sc:'hanayaka',scent:'ドレッシーブーケ（ブルーローズ・ピンクペッパー・ライム）',why:'髪をうるおいで満たし、ツヤのある髪へ導くハイブリッド処方のベース。'},
  {name:'エクラリティ ダイヤボンドセラム',brand:'エクラリティ',type:'セラム',c:['color','tsuya','hightone','karamari'],t:'any',f:'smooth',sc:'fruity',scent:'アイリスとペアー（洋梨）を基調とした瑞々しい香り',why:'カラーのツヤや色味をきれいに見せるオイル系セラム。毛先まで均一なサラサラ感に。'},
  {name:'エクラリティ ダイヤボンドエマルジョン',brand:'エクラリティ',type:'ミルク',c:['pasa','damage','high','uneri'],t:'any',f:'moist',sc:'fruity',scent:'アイリスとペアー（洋梨）を基調とした瑞々しい香り',why:'髪の表面をシールドする「ダイヤボンドMEA」技術で、傷つきにくい髪に。'},
  {name:'リプター リペアライト エッセンス',brand:'リプター',type:'ミストオイル',c:['karamari','damage','volume'],t:'thin',f:'smooth',sc:'hanayaka',scent:'フローラル＆ウッディ',why:'ミストタイプのオイル。細い髪も重くならず、ツヤサラ質感に。'},
@@ -338,10 +338,11 @@ const STORES = {
  nagi:{name:'nagi',url:HPB('752058')},
  koti:{name:'koti',url:HPB('836376')},
  utsunomiya:{name:'Gigi 宇都宮',url:HPB('453185')},
- yunica:{name:'yunica',url:HPB('755540')}
+ yunica:{name:'yunica',url:HPB('755540')},
+ aimer:{name:'Aimer',url:HPB('707492')}
 };
-const ALL = ['seam','gigi','cheek','nagi','utsunomiya','yunica','koti'];
-const BRAND_STORES = {'CASANE':ALL,'髪にドラマを。':ALL,'オージュア':['seam','nagi'],'バイカルテ':['seam','gigi','cheek','utsunomiya','yunica'],'グローバルミルボン':['seam'],'ケラスターゼ':['seam'],'サブリミック':['seam'],'システムプロフェッショナル':['seam'],'TOKIO':['seam'],'リケラ':['seam'],'COTA':['yunica'],'エクラリティ':['cheek','koti'],'リプター':['gigi','utsunomiya']};
+const ALL = ['seam','gigi','cheek','nagi','utsunomiya','yunica','koti','aimer'];
+const BRAND_STORES = {'CASANE':ALL,'髪にドラマを。':ALL,'オージュア':['seam','nagi','aimer'],'バイカルテ':['seam','gigi','cheek','utsunomiya','yunica','aimer'],'グローバルミルボン':['seam'],'ケラスターゼ':['seam'],'サブリミック':['seam'],'システムプロフェッショナル':['seam'],'TOKIO':['seam'],'リケラ':['seam'],'COTA':['yunica'],'エクラリティ':['cheek','koti'],'リプター':['gigi','utsunomiya']};
 function storesHTML(brands){
   const map={};
   [...new Set(brands.filter(Boolean))].forEach(b=>(BRAND_STORES[b]||['seam']).forEach(id=>{(map[id]=map[id]||[]).push(b);}));
