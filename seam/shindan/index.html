@@ -115,6 +115,7 @@ const P = [
  {id:'P30',brand:'COTA',line:'コタ アイ ケア 5',s:'アイ ケア シャンプー 5',tr:'アイ ケア トリートメント 5',ob:'',alt:'',why:'パサつきやすい髪を、みずみずしい髪に。',scent:'ジャスミン',sc:'hanayaka',c:['pasa','damage','tsuya'],t:'any',col:'any',f:'smooth'},
  {id:'P31',brand:'COTA',line:'コタ アイ ケア 7',s:'アイ ケア シャンプー 7',tr:'アイ ケア トリートメント 7',ob:'',alt:'',why:'広がりやすい髪を、しっとりまとまる髪に。',scent:'フルーティローズブーケ',sc:'fruity',c:['uneri','pasa','aging'],t:'any',col:'any',f:'moist'},
  {id:'P32',brand:'COTA',line:'コタ アイ ケア 9',s:'アイ ケア シャンプー 9',tr:'アイ ケア トリートメント 9',ob:'',alt:'',why:'シリーズで一番しっとりした仕上がり。太くて多い髪、傷みが気になる髪に。',scent:'ローズ',sc:'hanayaka',c:['uneri','damage','high'],t:'thick',col:'any',f:'moist'},
+ {id:'P39',brand:'COTA',line:'コタ クチュール',s:'コタクチュール シャンプー',tr:'コタクチュール トリートメント',ob:'コタクチュール ベース',alt:'',why:'豊かな泡でやさしく洗いながら補修・保湿し、うるおいを閉じ込めて輝く髪へ。ツヤとまとまりがほしい髪に。',scent:'',sc:null,c:['damage','aging','tsuya'],t:'thick',col:'any',f:'moist'},
  {id:'P33',brand:'エクラリティ',line:'エクラリティ CXグロウ',s:'CXグロウ シャンプー',tr:'CXグロウ トリートメント',ob:'',alt:'',why:'ふにゃっとした軟毛や絡まりやすい細毛を、毛先までハリとツヤのあるサラサラヘアに。',scent:'アイリスとペアー（洋梨）を基調とした瑞々しい香り',sc:'fruity',c:['volume','karamari','tsuya'],t:'thin',col:'any',f:'smooth'},
  {id:'P34',brand:'エクラリティ',line:'エクラリティ HXモイスチャー',s:'HXモイスチャー シャンプー',tr:'HXモイスチャー トリートメント',ob:'',alt:'',why:'ゴワついた髪にうるおいを与え、毛先まで広がりを抑えたしっとりやわらかな髪に。',scent:'アイリスとペアー（洋梨）を基調とした瑞々しい香り',sc:'fruity',c:['pasa','uneri','heat'],t:'thick',col:'any',f:'moist'},
  {id:'P35',brand:'エクラリティ',line:'エクラリティ フォーブリーチ',s:'フォーブリーチ シャンプー',tr:'フォーブリーチ トリートメント',ob:'',alt:'',why:'ブリーチした髪に。カラーを保ちつつ、ツヤやかでしっとりした髪に。',scent:'アイリスとペアー（洋梨）を基調とした瑞々しい香り',sc:'fruity',c:['high','hightone','color'],t:'any',col:'bleach',f:'moist'},
@@ -152,7 +153,7 @@ const OB_Q = [HAIR_Q[0], HAIR_Q[1], HAIR_Q[3]];
 const MODE_LABEL = {hair:'髪質から選ぶ',scent:'香りから選ぶ',st:'シャンプー・トリートメントを探す',ob:'アウトバスを探す'};
 
 const PHOTO={"CASANE":"casane","バイカルテ":"bykarte","COTA":"cota","オージュア":"aujua","ケラスターゼ":"kerastase","サブリミック":"sublimic","システムプロフェッショナル":"system","TOKIO":"tokio","髪にドラマを。":"tsururin","エクラリティ":"eclarity","リプター":"reptor","グローバルミルボン":"milbon","リケラ":"rekera"};
-const phImg=b=>PHOTO[b]?`<img class="ph" src="img/${PHOTO[b]}.webp?v=3" alt="">`:'';
+const phImg=(b,n)=>(n&&n.includes('クチュール'))?`<img class="ph" src="img/cota-couture.webp?v=3" alt="">`:PHOTO[b]?`<img class="ph" src="img/${PHOTO[b]}.webp?v=3" alt="">`:'';
 let mode=null, step=0, ans={};
 const app=document.getElementById('app');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -231,6 +232,7 @@ const OBS = [
  {name:'いるかのせなか。CMCミルク',brand:'髪にドラマを。',type:'ミルク',c:['pasa','damage','high','heat'],t:'any',f:'moist',sc:'savon',scent:'ティーサボン',why:'髪の内部から保湿する美容ミルク。'}
 ];
 OBS.push(
+ {name:'コタクチュール ベース',brand:'COTA',type:'ベース',c:['tsuya','pasa','damage','aging'],t:'any',f:'moist',sc:null,scent:'',why:'髪をうるおいで満たし、ツヤのある髪へ導くハイブリッド処方のベース。'},
  {name:'エクラリティ ダイヤボンドセラム',brand:'エクラリティ',type:'セラム',c:['color','tsuya','hightone','karamari'],t:'any',f:'smooth',sc:'fruity',scent:'アイリスとペアー（洋梨）を基調とした瑞々しい香り',why:'カラーのツヤや色味をきれいに見せるオイル系セラム。毛先まで均一なサラサラ感に。'},
  {name:'エクラリティ ダイヤボンドエマルジョン',brand:'エクラリティ',type:'ミルク',c:['pasa','damage','high','uneri'],t:'any',f:'moist',sc:'fruity',scent:'アイリスとペアー（洋梨）を基調とした瑞々しい香り',why:'髪の表面をシールドする「ダイヤボンドMEA」技術で、傷つきにくい髪に。'},
  {name:'リプター リペアライト エッセンス',brand:'リプター',type:'ミストオイル',c:['karamari','damage','volume'],t:'thin',f:'smooth',sc:'hanayaka',scent:'フローラル＆ウッディ',why:'ミストタイプのオイル。細い髪も重くならず、ツヤサラ質感に。'},
@@ -262,7 +264,7 @@ function pickOB(p){
 function card(p,main,ob){
   if(!main) return `<div class="alt"><div class="brand">${esc(p.brand)}</div><div class="line">${esc(p.line)}</div><p>${esc(p.why)}（香り：${esc(p.scent)}）</p></div>`;
   return `<div>
-    ${phImg(p.brand)}
+    ${phImg(p.brand,p.line)}
     <div class="step">シャンプー・トリートメント</div>
     <div class="brand">${esc(p.brand)}</div>
     <div class="line">${esc(p.line)}</div>
@@ -289,7 +291,7 @@ function obResult(){
     <div class="step">診断結果</div>
     <h2>あなたにおすすめのアウトバス</h2>
     <div>
-      ${phImg(ob.top.brand)}
+      ${phImg(ob.top.brand,ob.top.name)}
       <div class="line">${esc(ob.top.name)}</div>
       ${ob.top.scent?`<div><span class="tag">香り：${esc(ob.top.scent)}</span></div>`:''}
       <div class="reason">${esc(ob.top.why)}</div>
