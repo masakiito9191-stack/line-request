@@ -309,8 +309,9 @@ const STORES = {
 };
 const BRAND_STORES = {'COTA':['yunica'],'エクラリティ':['cheek','koti'],'リプター':['gigi','utsunomiya']};
 function storesHTML(brands){
-  const ids=[...new Set(brands.filter(Boolean).flatMap(b=>BRAND_STORES[b]||['seam']))];
-  return `<div class="card"><h2>このアイテムが買える店舗</h2><div class="opts">${ids.map(id=>{const s=STORES[id];return s.url?`<a class="btn ghost" href="${s.url}">${esc(s.name)}${s.note?`（${s.note}）`:''}</a>`:`<div class="btn ghost">${esc(s.name)}</div>`;}).join('')}</div></div>`;
+  const map={};
+  [...new Set(brands.filter(Boolean))].forEach(b=>(BRAND_STORES[b]||['seam']).forEach(id=>{(map[id]=map[id]||[]).push(b);}));
+  return `<div class="card"><h2>このアイテムが買える店舗</h2><div class="opts">${Object.keys(map).map(id=>{const s=STORES[id];const lab=`${esc(s.name)}<small style="display:block;font-weight:400;font-size:12px;color:#5B6470">${esc(map[id].join('・'))}${s.note?`／${s.note}`:''}</small>`;return s.url?`<a class="btn ghost" style="flex-direction:column;padding:8px" href="${s.url}">${lab}</a>`:`<div class="btn ghost" style="flex-direction:column;padding:8px">${lab}</div>`;}).join('')}</div></div>`;
 }
 function buttons(text){
   const msg=text||'ヘアケアについて相談したいです。';
