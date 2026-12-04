@@ -43,6 +43,8 @@ p{margin:0;font-size:13px;line-height:1.7;color:#5B6470}
 .btn.ghost{background:#fff;color:#1F2328;border:1px solid #D0D5DB}
 .alt{border-top:1px solid #E5E7EB;padding-top:12px}
 .alt .line{font-size:16px}
+.opt.row{flex-direction:row;justify-content:space-between;align-items:center;min-height:48px;font-size:14px}
+.opt.row span{color:#9AA1AA;font-size:18px}
 </style>
 </head>
 <body>
@@ -117,6 +119,8 @@ const SCENT_Q = [
  HAIR_Q[1],
  HAIR_Q[3]
 ];
+const OB_Q = [HAIR_Q[0], HAIR_Q[1], HAIR_Q[3]];
+const MODE_LABEL = {hair:'髪質から選ぶ',scent:'香りから選ぶ',st:'シャンプー・トリートメントを探す',ob:'アウトバスを探す'};
 
 let mode=null, step=0, ans={};
 const app=document.getElementById('app');
@@ -128,21 +132,27 @@ function start(){
     <h1>あなたに合う<br>シャンプー・トリートメント・アウトバスを診断</h1>
     <p>いくつかの質問に答えるだけで、Gigi × SEAMで扱っているヘアケアの中からおすすめをご提案します。</p>
   </div>
-  <div class="card"><h2>どちらで選びますか？</h2>
+  <div class="card"><h2>悩みに合うヘアケアをまとめて診断</h2>
+    <p>シャンプー・トリートメント・アウトバスをまとめてご提案します。</p>
     <div class="big">
       <button class="opt" data-m="hair"><span>💇‍♀️</span>髪質から選ぶ</button>
       <button class="opt" data-m="scent"><span>🌸</span>香りから選ぶ</button>
+    </div></div>
+  <div class="card"><h2>悩みに合うアイテムを探す</h2>
+    <div class="opts">
+      <button class="opt row" data-m="st">シャンプー・トリートメント<span>›</span></button>
+      <button class="opt row" data-m="ob">アウトバス（洗い流さないトリートメント）<span>›</span></button>
     </div></div>`;
   app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;render();});
   scrollTo(0,0);
 }
 
 function render(){
-  const Q=mode==='hair'?HAIR_Q:SCENT_Q;
+  const Q=mode==='scent'?SCENT_Q:mode==='ob'?OB_Q:HAIR_Q;
   if(step>=Q.length) return result();
   const q=Q[step];
   app.innerHTML=`<div class="card">
-    <div class="step">${mode==='hair'?'髪質から選ぶ':'香りから選ぶ'}　${step+1} / ${Q.length}</div>
+    <div class="step">${MODE_LABEL[mode]}　${step+1} / ${Q.length}</div>
     <div class="progress"><i style="width:${(step)/Q.length*100}%"></i></div>
     <h2>${q.title}</h2>
     <div class="opts">${q.opts.map(o=>`<button class="opt" data-v="${o.v}">${esc(o.l)}${o.s?`<small>${esc(o.s)}</small>`:''}</button>`).join('')}</div>
@@ -191,18 +201,18 @@ const OB_BRAND_W = Object.assign({}, BRAND_W, {'リケラ':5.5});
 
 function scoreOB(o,p){
   let s=0;
-  const keys = mode==='hair' ? [ans.c] : CONCERNS_SHORT.find(x=>x[0]===ans.c)[2];
+  const keys = mode==='scent' ? CONCERNS_SHORT.find(x=>x[0]===ans.c)[2] : [ans.c];
   if(keys.some(k=>o.c.includes(k))) s+=6;
   s+= o.t==='any'?1:(o.t===ans.t?2:-2);
   s+= o.f==='any'?1:(o.f===ans.f?2:-2);
   if(mode==='scent' && o.sc && o.sc===ans.sc) s+=3;
-  if(o.own || o.brand===p.brand) s+=4;
+  if(o.own || (p && o.brand===p.brand)) s+=4;
   return s+(OB_BRAND_W[o.brand]||0);
 }
 function pickOB(p){
   const cands = OBS.slice();
-  const ownName = p.ob.startsWith(p.brand)||p.ob.startsWith('TOKIO') ? p.ob : `${p.brand==='髪にドラマを。'?'':p.brand+' '}${p.ob}`;
-  if(p.brand!=='CASANE' && !OBS.some(o=>o.name===p.ob)) cands.push({name:ownName,brand:p.brand,type:'',c:p.c,t:p.t,f:p.f,sc:p.sc,scent:p.scent,own:true,why:`${p.line}とそろえて使うと、香りと仕上がりがそろいます。`});
+  const ownName = !p ? '' : p.ob.startsWith(p.brand)||p.ob.startsWith('TOKIO') ? p.ob : `${p.brand==='髪にドラマを。'?'':p.brand+' '}${p.ob}`;
+  if(p && p.brand!=='CASANE' && !OBS.some(o=>o.name===p.ob)) cands.push({name:ownName,brand:p.brand,type:'',c:p.c,t:p.t,f:p.f,sc:p.sc,scent:p.scent,own:true,why:`${p.line}とそろえて使うと、香りと仕上がりがそろいます。`});
   const r = cands.map(o=>({o,s:scoreOB(o,p)})).sort((a,b)=>b.s-a.s).map(x=>x.o);
   const top=r[0];
   const alt=r.find(o=>o!==top && !(top.twin && (o.id===top.twin || (top.twin==='casane' && o.brand==='CASANE'))));
@@ -222,26 +232,48 @@ function card(p,main,ob){
     </ul>
     <div class="reason">${esc(p.why)}</div>
   </div>
-  <div class="alt">
+  ${ob?`<div class="alt">
     <div class="step">アウトバス（洗い流さないトリートメント）</div>
     <div class="line">${esc(ob.top.name)}</div>
     ${ob.top.scent?`<div><span class="tag">香り：${esc(ob.top.scent)}</span></div>`:''}
     <div class="reason">${esc(ob.top.why)}</div>
     ${ob.alt?`<div class="note">こちらもおすすめ：${esc(ob.alt.name)}</div>`:''}
+  </div>`:''}`;
+}
+
+function obResult(){
+  const ob=pickOB(null);
+  const text=`【ヘアケア診断の結果】\n・アウトバス：${ob.top.name}\n\nこの商品について相談したいです。`;
+  app.innerHTML=`<div class="card">
+    <div class="step">診断結果</div>
+    <h2>あなたにおすすめのアウトバス</h2>
+    <div>
+      <div class="line">${esc(ob.top.name)}</div>
+      ${ob.top.scent?`<div><span class="tag">香り：${esc(ob.top.scent)}</span></div>`:''}
+      <div class="reason">${esc(ob.top.why)}</div>
+      ${ob.alt?`<div class="note">こちらもおすすめ：${esc(ob.alt.name)}</div>`:''}
+    </div>
+  </div>
+  <div class="card">
+    <p class="note">※最終的には、店頭でスタイリストが髪の状態を見てご提案します。</p>
+    ${buttons(text)}
   </div>`;
+  bind();
+  scrollTo(0,0);
 }
 
 function result(){
-  const f=mode==='hair'?scoreHair:scoreScent;
+  if(mode==='ob') return obResult();
+  const f=mode==='scent'?scoreScent:scoreHair;
   const ranked=P.map(p=>({p,s:f(p)})).filter(x=>x.s>-99).sort((a,b)=>b.s-a.s);
   if(mode==='scent'&&ranked.length<2){const near={savon:'yasashii',citrus:'fruity',fruity:'yasashii',yasashii:'hanayaka',hanayaka:'yasashii'}[ans.sc];const keys=CONCERNS_SHORT.find(x=>x[0]===ans.c)[2];const extra=P.filter(p=>p.sc===near&&!ranked.some(r=>r.p===p)).map(p=>({p,s:Math.max(...keys.map(k=>{const i=p.c.indexOf(k);return i<0?-1:10-i*2;}))})).sort((a,b)=>b.s-a.s);if(extra[0])ranked.push(extra[0]);}
   const top=ranked[0]&&ranked[0].p, sub=ranked[1]&&ranked[1].p;
   if(!top){ app.innerHTML=`<div class="card"><h2>ぴったりの商品が見つかりませんでした</h2><p>スタッフが直接ご提案します。下のボタンからご相談ください。</p></div><div class="card">${buttons(null)}</div>`; bind(); return; }
-  const ob=pickOB(top);
-  const text=`【ヘアケア診断の結果】\n${top.brand} ${top.line}\n・シャンプー：${top.s}\n・トリートメント：${top.tr}\n・アウトバス：${ob.top.name}\n\nこの商品について相談したいです。`;
+  const ob=mode==='st'?null:pickOB(top);
+  const text=`【ヘアケア診断の結果】\n${top.brand} ${top.line}\n・シャンプー：${top.s}\n・トリートメント：${top.tr}${ob?`\n・アウトバス：${ob.top.name}`:''}\n\nこの商品について相談したいです。`;
   app.innerHTML=`<div class="card">
     <div class="step">診断結果</div>
-    <h2>あなたにおすすめのヘアケア</h2>
+    <h2>${mode==='st'?'あなたにおすすめのシャンプー・トリートメント':'あなたにおすすめのヘアケア'}</h2>
     ${card(top,true,ob)}
     ${sub?`<div class="alt"><div class="step">シャンプー・トリートメントはこちらもおすすめ</div></div>${card(sub,false)}`:''}
   </div>
