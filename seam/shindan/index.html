@@ -63,10 +63,10 @@ const SCENTS = {
 
 // c=悩み, t=太さ(thin/thick/any), col=カラー(none/color/bleach/any), f=仕上がり(moist/smooth/any)
 const P = [
- {id:'P01',brand:'CASANE',line:'CASANE',s:'シャンプー 01',tr:'トリートメント 02',ob:'ヘアエマルジョン 03',alt:'オージュア クエンチ セラム',why:'洗いながら補修し、5種のセラミドでうるおいとまとまりを補います。うねり・広がり・毛先のパサつきに。',scent:'ネロリ（03はホワイトティー）',sc:'yasashii',sc2:'savon',c:['uneri','pasa'],t:'thick',col:'color',f:'moist'},
+ {id:'P01',brand:'CASANE',line:'CASANE',s:'シャンプー 01',tr:'トリートメント 02',ob:'ヘアエマルジョン 03',alt:'オージュア クエンチ セラム',why:'洗いながら補修し、5種のセラミドでうるおいとまとまりを補います。うねり・広がり・毛先のパサつきに。',scent:'ネロリ（03はホワイトティー）',sc:'yasashii',sc2:'savon',c:['uneri','pasa','damage','tsuya'],t:'any',col:'any',f:'any'},
  {id:'P02',brand:'オージュア',line:'クエンチ',s:'クエンチ シャンプー モイスト',tr:'クエンチ ヘアトリートメント モイスト',ob:'クエンチ セラム',alt:'CASANE ヘアエマルジョン 03',why:'カラーやパーマでパサつく髪に、たっぷり水分を保持します。',scent:'牡丹のイメージ',sc:'yasashii',c:['pasa','damage'],t:'thin',col:'color',f:'moist'},
  {id:'P03',brand:'バイカルテ',line:'バイカルテ（FH+ / SS+）',s:'リペアシャンプー FH+',tr:'セラムトリートメント SS+',ob:'エッセンスオイル',alt:'CASANE ヘアエマルジョン 03',why:'FH+は細くやわらかい髪向け、SS+はさらさらの指通りに。',scent:'洋梨＆フリージア／カシス＆ローズ',sc:'fruity',c:['damage','pasa','karamari'],t:'thin',col:'color',f:'smooth'},
- {id:'P04',brand:'オージュア',line:'リペアリティ',s:'リペアリティ シャンプー',tr:'リペアリティ ヘアトリートメント',ob:'リペアリティ スーペリアエッセンス',alt:'リケラ リケラエマルジョン',why:'スカスカ・ゴワつく髪を、内側から詰まった感のある髪へ。ブリーチを楽しむ方に。',scent:'花車のイメージ',sc:'yasashii',c:['high'],t:'any',col:'bleach',f:'moist'},
+ {id:'P04',brand:'オージュア',line:'リペアリティ',s:'リペアリティ シャンプー',tr:'リペアリティ ヘアトリートメント',ob:'リペアリティ スーペリアエッセンス',alt:'リケラ リケラエマルジョン',why:'スカスカ・ゴワつく髪を、内側から詰まった感のある髪へ。ブリーチを楽しむ方に。',scent:'花車のイメージ',sc:'yasashii',c:['high','hightone'],t:'any',col:'bleach',f:'moist'},
  {id:'P05',brand:'ケラスターゼ',line:'ブロンドアブソリュ',s:'BL バン ルミエール',tr:'BL マスク シカエクストリーム',ob:'BL ユイル シカエクストリーム R',alt:'CASANE ヘアエマルジョン 03',why:'ハイトーンカラー・ブリーチの悩みに応えるシリーズです。',scent:'シトラス＆フローラル',sc:'citrus',c:['hightone','high'],t:'any',col:'bleach',f:'smooth'},
  {id:'P06',brand:'髪にドラマを。',line:'つるりんちょ。リペア',s:'つるりんちょ。シャンプー_リペア',tr:'つるりんちょ。トリートメント_リペア',ob:'いるかのせなか。オイル',alt:'いるかのせなか。CMCミルク',why:'髪の「強さ」を整えるハイダメージケアと、熱を味方にツヤを出すオイル。アイロンや縮毛矯正の熱ダメージに。',scent:'サボン／ティーサボン',sc:'savon',c:['heat','high'],t:'any',col:'any',f:'smooth'},
  {id:'P07',brand:'オージュア',line:'フィルメロウ',s:'フィルメロウ シャンプー',tr:'フィルメロウ ヘアトリートメント',ob:'フィルメロウ ミルク',alt:'CASANE ヘアエマルジョン 03',why:'ブローやアイロンの熱で硬くなった髪を、やわらかく。',scent:'赤いバラのイメージ',sc:'hanayaka',c:['heat'],t:'thick',col:'any',f:'moist'},
@@ -87,8 +87,11 @@ const P = [
  {id:'P22',brand:'サブリミック',line:'ルミノフォース',s:'ルミノフォース シャンプー',tr:'ルミノフォース トリートメント',ob:'ルミノフォース アウトバス',alt:'CASANE ヘアエマルジョン 03',why:'サロンカラーの色つやと、しなやかさを保ちます。',scent:'ナチュラルなローズ',sc:'hanayaka',c:['color'],t:'any',col:'color',f:'moist'},
  {id:'P23',brand:'グローバルミルボン',line:'リアウェイクン',s:'リアウェイクン シャンプー',tr:'リアウェイクン トリートメント',ob:'リアウェイクン アウトバス',alt:'CASANE ヘアエマルジョン 03',why:'年齢を重ねた髪に、ツヤとうるおいを。',scent:'ホワイトピーチ＆カモミール',sc:'fruity',c:['aging','volume'],t:'thin',col:'any',f:'smooth'},
  {id:'P24',brand:'オージュア',line:'スムース',s:'スムース シャンプー',tr:'スムース ヘアトリートメント',ob:'スムース アウトバス',alt:'バイカルテ エッセンスオイル',why:'からまりやすい髪を、さらさらに。',scent:'白薔薇のイメージ',sc:'hanayaka',c:['karamari'],t:'any',col:'any',f:'smooth'},
- {id:'P25',brand:'ケラスターゼ',line:'ディシプリン',s:'DP バン オレオ リラックス',tr:'DP マスク オレオ リラックス',ob:'DP フルイド オレオリラックス R',alt:'CASANE ヘアエマルジョン 03',why:'くせ毛・まとまりケア。太くて多い髪をしっとり落ち着かせます。',scent:'フローラル フルーティ ムスク',sc:'fruity',c:['uneri'],t:'thick',col:'any',f:'moist'}
+ {id:'P25',brand:'ケラスターゼ',line:'ディシプリン',s:'DP バン オレオ リラックス',tr:'DP マスク オレオ リラックス',ob:'DP フルイド オレオリラックス R',alt:'CASANE ヘアエマルジョン 03',why:'くせ毛・まとまりケア。太くて多い髪をしっとり落ち着かせます。',scent:'フローラル フルーティ ムスク',sc:'fruity',c:['uneri'],t:'thick',col:'any',f:'moist'},
+ {id:'P26',brand:'髪にドラマを。',line:'つるりんちょ。レギュラー',s:'つるりんちょ。シャンプー_レギュラー',tr:'つるりんちょ。トリートメント_レギュラー',ob:'いるかのせなか。CMCミルク',alt:'いるかのせなか。オイル',why:'髪の「土台」を整えるベーシックケア。均一に整ったツヤ髪へ。',scent:'サボン／ティーサボン',sc:'savon',c:['tsuya','pasa','uneri','damage'],t:'any',col:'any',f:'moist'},
+ {id:'P27',brand:'バイカルテ',line:'バイカルテ（UH+ / MS+）',s:'リペアシャンプー UH+',tr:'セラムトリートメント MS+',ob:'エッセンスミルク',alt:'CASANE ヘアエマルジョン 03',why:'UH+はくせ・広がりやすい髪向け、MS+はうるおってまとまる仕上がりに。',scent:'洋梨＆フリージア／カシス＆ローズ',sc:'fruity',c:['uneri','pasa'],t:'any',col:'any',f:'moist'}
 ];
+const BRAND_W = {'オージュア':4,'バイカルテ':5,'CASANE':6.5,'髪にドラマを。':2.5,'グローバルミルボン':0,'サブリミック':0.5,'システムプロフェッショナル':2,'ケラスターゼ':-3,'TOKIO':-2};
 
 const CONCERNS = [
  ['pasa','パサつき・乾燥'],['uneri','うねり・くせ・広がり'],['damage','カラー・パーマのダメージ'],
@@ -152,22 +155,22 @@ function scoreHair(p){
   const i=p.c.indexOf(ans.c);
   if(i<0) return -99;
   s+=10-i*2;
-  if(p.t!=='any') s+= p.t===ans.t?3:-3;
-  if(p.col!=='any'){
+  s+= p.t==='any'?1:(p.t===ans.t?3:-3);
+  if(p.col==='any') s+=1; else {
     if(p.col===ans.col) s+=3;
     else if(p.col==='color'&&ans.col==='bleach') s+=1;
     else if(p.col==='bleach'&&ans.col==='color') s-=1;
     else s-=3;
   }
-  if(p.f!=='any') s+= p.f===ans.f?2:-2;
-  return s;
+  s+= p.f==='any'?1:(p.f===ans.f?2:-2);
+  return s+(BRAND_W[p.brand]||0);
 }
 function scoreScent(p){
   let base=0; if(p.sc!==ans.sc){ if(p.sc2===ans.sc) base=-1; else return -99; }
   const keys=CONCERNS_SHORT.find(x=>x[0]===ans.c)[2];
   let best=-1;
   keys.forEach(k=>{const i=p.c.indexOf(k); if(i>=0) best=Math.max(best,10-i*2);});
-  return (best<0?0:best)+base;
+  return (best<0?0:best)+base+(BRAND_W[p.brand]||0);
 }
 
 function card(p,main){
