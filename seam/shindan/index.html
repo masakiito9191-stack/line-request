@@ -115,7 +115,9 @@ const P = [
  {id:'P30',brand:'COTA',line:'コタ アイ ケア 5',s:'アイ ケア シャンプー 5',tr:'アイ ケア トリートメント 5',ob:'',alt:'',why:'パサつきやすい髪を、みずみずしい髪に。',scent:'ジャスミン',sc:'hanayaka',c:['pasa','damage','tsuya'],t:'any',col:'any',f:'smooth'},
  {id:'P31',brand:'COTA',line:'コタ アイ ケア 7',s:'アイ ケア シャンプー 7',tr:'アイ ケア トリートメント 7',ob:'',alt:'',why:'広がりやすい髪を、しっとりまとまる髪に。',scent:'フルーティローズブーケ',sc:'fruity',c:['uneri','pasa','aging'],t:'any',col:'any',f:'moist'},
  {id:'P32',brand:'COTA',line:'コタ アイ ケア 9',s:'アイ ケア シャンプー 9',tr:'アイ ケア トリートメント 9',ob:'',alt:'',why:'シリーズで一番しっとりした仕上がり。太くて多い髪、傷みが気になる髪に。',scent:'ローズ',sc:'hanayaka',c:['uneri','damage','high'],t:'thick',col:'any',f:'moist'},
- {id:'P39',brand:'COTA',line:'コタ クチュール',s:'コタクチュール シャンプー',tr:'コタクチュール トリートメント',ob:'コタクチュール ベース',alt:'',why:'豊かな泡でやさしく洗いながら補修・保湿し、うるおいを閉じ込めて輝く髪へ。シルキー・フランネル・ベルベットの3種から、髪に合わせて店頭で選びます。',scent:'クラッシーブーケ（ブルーローズ・イリス・ジャスミン）',sc:'hanayaka',c:['damage','aging','tsuya'],t:'thick',col:'any',f:'moist'},
+ {id:'P39',w:-1.5,brand:'COTA',line:'コタ クチュール シルキー',s:'コタクチュール シャンプー シルキー',tr:'コタクチュール トリートメント シルキー',ob:'コタクチュール ベース A-ライン',alt:'',why:'濃密な泡で補修・保湿しながら優しく洗い、軽やかで指通りのよいサラサラの髪に。',scent:'クラッシーブーケ（ブルーローズ・イリス・ジャスミン）',sc:'hanayaka',c:['karamari','tsuya','aging'],t:'thin',col:'any',f:'smooth'},
+ {id:'P40',w:-1.5,brand:'COTA',line:'コタ クチュール フランネル',s:'コタクチュール シャンプー フランネル',tr:'コタクチュール トリートメント フランネル',ob:'コタクチュール ベース Y-ライン',alt:'',why:'濃密な泡で補修・保湿しながら優しく洗い、やわらかくしなやかな、しっとりした髪に。',scent:'クラッシーブーケ（ブルーローズ・イリス・ジャスミン）',sc:'hanayaka',c:['damage','aging','tsuya'],t:'any',col:'any',f:'moist'},
+ {id:'P41',w:-1.5,brand:'COTA',line:'コタ クチュール ベルベット',s:'コタクチュール シャンプー ベルベット',tr:'コタクチュール トリートメント ベルベット',ob:'コタクチュール ベース Y-ライン',alt:'',why:'濃密な泡で補修・保湿しながら優しく洗い、さらにしっとりなめらかな髪に。',scent:'クラッシーブーケ（ブルーローズ・イリス・ジャスミン）',sc:'hanayaka',c:['pasa','uneri','damage'],t:'thick',col:'any',f:'moist'},
  {id:'P33',brand:'エクラリティ',line:'エクラリティ CXグロウ',s:'CXグロウ シャンプー',tr:'CXグロウ トリートメント',ob:'',alt:'',why:'ふにゃっとした軟毛や絡まりやすい細毛を、毛先までハリとツヤのあるサラサラヘアに。',scent:'アイリスとペアー（洋梨）を基調とした瑞々しい香り',sc:'fruity',c:['volume','karamari','tsuya'],t:'thin',col:'any',f:'smooth'},
  {id:'P34',brand:'エクラリティ',line:'エクラリティ HXモイスチャー',s:'HXモイスチャー シャンプー',tr:'HXモイスチャー トリートメント',ob:'',alt:'',why:'ゴワついた髪にうるおいを与え、毛先まで広がりを抑えたしっとりやわらかな髪に。',scent:'アイリスとペアー（洋梨）を基調とした瑞々しい香り',sc:'fruity',c:['pasa','uneri','heat'],t:'thick',col:'any',f:'moist'},
  {id:'P35',brand:'エクラリティ',line:'エクラリティ フォーブリーチ',s:'フォーブリーチ シャンプー',tr:'フォーブリーチ トリートメント',ob:'',alt:'',why:'ブリーチした髪に。カラーを保ちつつ、ツヤやかでしっとりした髪に。',scent:'アイリスとペアー（洋梨）を基調とした瑞々しい香り',sc:'fruity',c:['high','hightone','color'],t:'any',col:'bleach',f:'moist'},
@@ -209,14 +211,14 @@ function scoreHair(p){
     else s-=3;
   }
   s+= p.f==='any'?1:(p.f===ans.f?2:-2);
-  return s+(BRAND_W[p.brand]||0);
+  return s+(BRAND_W[p.brand]||0)+(p.w||0);
 }
 function scoreScent(p){
   let base=0; if(p.sc!==ans.sc){ if(p.sc2===ans.sc) base=-1; else return -99; }
   const keys=CONCERNS_SHORT.find(x=>x[0]===ans.c)[2];
   let best=-1;
   keys.forEach(k=>{const i=p.c.indexOf(k); if(i>=0) best=Math.max(best,10-i*2);});
-  let s=(best<0?0:best)+base+(BRAND_W[p.brand]||0);
+  let s=(best<0?0:best)+base+(BRAND_W[p.brand]||0)+(p.w||0);
   s+= p.t==='any'?1:(p.t===ans.t?3:-3);
   s+= p.f==='any'?1:(p.f===ans.f?2:-2);
   return s;
@@ -232,7 +234,8 @@ const OBS = [
  {name:'いるかのせなか。CMCミルク',brand:'髪にドラマを。',type:'ミルク',c:['pasa','damage','high','heat'],t:'any',f:'moist',sc:'savon',scent:'ティーサボン',why:'髪の内部から保湿する美容ミルク。'}
 ];
 OBS.push(
- {name:'コタクチュール ベース',brand:'COTA',type:'ベース',c:['tsuya','pasa','damage','aging'],t:'any',f:'moist',sc:'hanayaka',scent:'ドレッシーブーケ（ブルーローズ・ピンクペッパー・ライム）',why:'髪をうるおいで満たし、ツヤのある髪へ導くハイブリッド処方のベース。'},
+ {name:'コタクチュール ベース A-ライン',brand:'COTA',type:'ベース',c:['tsuya','karamari','volume','damage'],t:'thin',f:'smooth',sc:'hanayaka',scent:'ドレッシーブーケ（ブルーローズ・ピンクペッパー・ライム）',why:'補修成分が髪の芯までうるおいで満たし、やわらかでさらりとしたツヤ髪に。軟毛〜普通毛に。'},
+ {name:'コタクチュール ベース Y-ライン',brand:'COTA',type:'ベース',c:['tsuya','pasa','uneri','damage'],t:'thick',f:'moist',sc:'hanayaka',scent:'ドレッシーブーケ（ブルーローズ・ピンクペッパー・ライム）',why:'補修成分が髪の芯までうるおいで満たし、やわらかでまとまりのあるツヤ髪に。普通毛〜硬毛に。'},
  {name:'エクラリティ ダイヤボンドセラム',brand:'エクラリティ',type:'セラム',c:['color','tsuya','hightone','karamari'],t:'any',f:'smooth',sc:'fruity',scent:'アイリスとペアー（洋梨）を基調とした瑞々しい香り',why:'カラーのツヤや色味をきれいに見せるオイル系セラム。毛先まで均一なサラサラ感に。'},
  {name:'エクラリティ ダイヤボンドエマルジョン',brand:'エクラリティ',type:'ミルク',c:['pasa','damage','high','uneri'],t:'any',f:'moist',sc:'fruity',scent:'アイリスとペアー（洋梨）を基調とした瑞々しい香り',why:'髪の表面をシールドする「ダイヤボンドMEA」技術で、傷つきにくい髪に。'},
  {name:'リプター リペアライト エッセンス',brand:'リプター',type:'ミストオイル',c:['karamari','damage','volume'],t:'thin',f:'smooth',sc:'hanayaka',scent:'フローラル＆ウッディ',why:'ミストタイプのオイル。細い髪も重くならず、ツヤサラ質感に。'},
