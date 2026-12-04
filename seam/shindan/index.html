@@ -99,9 +99,12 @@ const P = [
  {id:'P32',brand:'COTA',line:'コタ アイ ケア 9',s:'アイ ケア シャンプー 9',tr:'アイ ケア トリートメント 9',ob:'',alt:'',why:'シリーズで一番しっとりした仕上がり。太くて多い髪、傷みが気になる髪に。',scent:'ローズ',sc:'hanayaka',c:['uneri','damage','high'],t:'thick',col:'any',f:'moist'},
  {id:'P33',brand:'エクラリティ',line:'エクラリティ CXグロウ',s:'CXグロウ シャンプー',tr:'CXグロウ トリートメント',ob:'',alt:'',why:'ふにゃっとした軟毛や絡まりやすい細毛を、毛先までハリとツヤのあるサラサラヘアに。',scent:'アイリスとペアー（洋梨）を基調とした瑞々しい香り',sc:'fruity',c:['volume','karamari','tsuya'],t:'thin',col:'any',f:'smooth'},
  {id:'P34',brand:'エクラリティ',line:'エクラリティ HXモイスチャー',s:'HXモイスチャー シャンプー',tr:'HXモイスチャー トリートメント',ob:'',alt:'',why:'ゴワついた髪にうるおいを与え、毛先まで広がりを抑えたしっとりやわらかな髪に。',scent:'アイリスとペアー（洋梨）を基調とした瑞々しい香り',sc:'fruity',c:['pasa','uneri','heat'],t:'thick',col:'any',f:'moist'},
- {id:'P35',brand:'エクラリティ',line:'エクラリティ フォーブリーチ',s:'フォーブリーチ シャンプー',tr:'フォーブリーチ トリートメント',ob:'',alt:'',why:'ブリーチした髪に。カラーを保ちつつ、ツヤやかでしっとりした髪に。',scent:'アイリスとペアー（洋梨）を基調とした瑞々しい香り',sc:'fruity',c:['high','hightone','color'],t:'any',col:'bleach',f:'moist'}
+ {id:'P35',brand:'エクラリティ',line:'エクラリティ フォーブリーチ',s:'フォーブリーチ シャンプー',tr:'フォーブリーチ トリートメント',ob:'',alt:'',why:'ブリーチした髪に。カラーを保ちつつ、ツヤやかでしっとりした髪に。',scent:'アイリスとペアー（洋梨）を基調とした瑞々しい香り',sc:'fruity',c:['high','hightone','color'],t:'any',col:'bleach',f:'moist'},
+ {id:'P36',brand:'リプター',line:'リプター リペアライト',s:'リペアライト シャンプー',tr:'リペアライト トリートメント',ob:'リプター リペアライト エッセンス',alt:'',why:'細毛・軟毛、枝毛や絡まりが気になる方に。補修力と軽やかさを両立したツヤサラ質感。',scent:'フローラル＆ウッディ',sc:'hanayaka',c:['karamari','damage','volume'],t:'thin',col:'any',f:'smooth'},
+ {id:'P37',brand:'リプター',line:'リプター リペアリッチ',s:'リペアリッチ シャンプー',tr:'リペアリッチ トリートメント',ob:'リプター リペアリッチ エッセンス',alt:'',why:'硬毛・多毛・くせ毛、乾燥による広がりが気になる方に。芯からうるおい、まとまりのある髪へ。',scent:'カシス＆アンバー',sc:'fruity',c:['uneri','pasa','damage'],t:'thick',col:'any',f:'moist'},
+ {id:'P38',brand:'リプター',line:'リプター パワーリペア',s:'パワーリペア シャンプー',tr:'パワーリペア トリートメント',ob:'リプター パワーリペア エッセンス',alt:'',why:'ハイダメージ毛に。切れ毛・枝毛、硬さやごわつきが気になる髪を集中補修。',scent:'スパイシー＆ベリー',sc:'fruity',c:['high','heat','damage'],t:'any',col:'any',f:'moist'}
 ];
-const BRAND_W = {'オージュア':4,'バイカルテ':5,'CASANE':6.5,'髪にドラマを。':1.5,'グローバルミルボン':0,'サブリミック':0.5,'システムプロフェッショナル':2,'ケラスターゼ':-3,'TOKIO':-2,'COTA':3.4,'エクラリティ':2,'リプター':2};
+const BRAND_W = {'オージュア':4,'バイカルテ':5,'CASANE':7.5,'髪にドラマを。':1.5,'グローバルミルボン':0,'サブリミック':0.5,'システムプロフェッショナル':2,'ケラスターゼ':-3,'TOKIO':-2,'COTA':3.4,'エクラリティ':3,'リプター':3};
 
 const CONCERNS = [
  ['pasa','パサつき・乾燥'],['uneri','うねり・くせ・広がり'],['damage','カラー・パーマのダメージ'],
@@ -207,9 +210,12 @@ const OBS = [
 ];
 OBS.push(
  {name:'エクラリティ ダイヤボンドセラム',brand:'エクラリティ',type:'セラム',c:['color','tsuya','hightone','karamari'],t:'any',f:'smooth',sc:'fruity',scent:'アイリスとペアー（洋梨）を基調とした瑞々しい香り',why:'カラーのツヤや色味をきれいに見せるオイル系セラム。毛先まで均一なサラサラ感に。'},
- {name:'エクラリティ ダイヤボンドエマルジョン',brand:'エクラリティ',type:'ミルク',c:['pasa','damage','high','uneri'],t:'any',f:'moist',sc:'fruity',scent:'アイリスとペアー（洋梨）を基調とした瑞々しい香り',why:'髪の表面をシールドする「ダイヤボンドMEA」技術で、傷つきにくい髪に。'}
+ {name:'エクラリティ ダイヤボンドエマルジョン',brand:'エクラリティ',type:'ミルク',c:['pasa','damage','high','uneri'],t:'any',f:'moist',sc:'fruity',scent:'アイリスとペアー（洋梨）を基調とした瑞々しい香り',why:'髪の表面をシールドする「ダイヤボンドMEA」技術で、傷つきにくい髪に。'},
+ {name:'リプター リペアライト エッセンス',brand:'リプター',type:'ミストオイル',c:['karamari','damage','volume'],t:'thin',f:'smooth',sc:'hanayaka',scent:'フローラル＆ウッディ',why:'ミストタイプのオイル。細い髪も重くならず、ツヤサラ質感に。'},
+ {name:'リプター リペアリッチ エッセンス',brand:'リプター',type:'オイル',c:['uneri','pasa','damage'],t:'thick',f:'moist',sc:'fruity',scent:'カシス＆アンバー',why:'とろっとしたテクスチャーで、広がりやすい髪をしっとりまとめます。'},
+ {name:'リプター パワーリペア エッセンス',brand:'リプター',type:'オイル',c:['high','heat'],t:'any',f:'moist',sc:'fruity',scent:'スパイシー＆ベリー',why:'3種のプレックス配合。ハイダメージ毛の集中補修に。'}
 );
-const OB_BRAND_W = Object.assign({}, BRAND_W, {'CASANE':2.5,'リケラ':2.5,'髪にドラマを。':2.5});
+const OB_BRAND_W = Object.assign({}, BRAND_W, {'CASANE':3.5,'リケラ':2.5,'髪にドラマを。':2.5});
 
 function scoreOB(o,p){
   let s=0;
@@ -303,7 +309,7 @@ const STORES = {
  seam:{name:'Gigi × SEAM',url:TORIOKI_URL,note:'取り置き・お取り寄せ'},
  gigi:{name:'Gigi 栃木本店',url:HPB('357646')},
  cheek:{name:'Gigi cheek',url:HPB('563190')},
- koti:{name:'Gigi koti',url:null},
+ koti:{name:'Gigi koti',url:HPB('836376')},
  utsunomiya:{name:'Gigi 宇都宮',url:HPB('453185')},
  yunica:{name:'yunica',url:HPB('755540')}
 };
