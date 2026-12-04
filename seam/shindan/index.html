@@ -339,7 +339,7 @@ const STORES = {
  yunica:{name:'yunica',url:HPB('755540')}
 };
 const ALL = ['seam','gigi','cheek','nagi','utsunomiya','yunica','koti'];
-const BRAND_STORES = {'CASANE':ALL,'髪にドラマを。':ALL,'オージュア':['seam','nagi'],'バイカルテ':['seam','gigi','cheek','utsunomiya','yunica'],'グローバルミルボン':['seam','utsunomiya'],'ケラスターゼ':['seam'],'サブリミック':['seam'],'システムプロフェッショナル':['seam'],'TOKIO':['seam'],'リケラ':['seam'],'COTA':['yunica'],'エクラリティ':['cheek','koti'],'リプター':['gigi','utsunomiya']};
+const BRAND_STORES = {'CASANE':ALL,'髪にドラマを。':ALL,'オージュア':['seam','nagi'],'バイカルテ':['seam','gigi','cheek','utsunomiya','yunica'],'グローバルミルボン':['seam'],'ケラスターゼ':['seam'],'サブリミック':['seam'],'システムプロフェッショナル':['seam'],'TOKIO':['seam'],'リケラ':['seam'],'COTA':['yunica'],'エクラリティ':['cheek','koti'],'リプター':['gigi','utsunomiya']};
 function storesHTML(brands){
   const map={};
   [...new Set(brands.filter(Boolean))].forEach(b=>(BRAND_STORES[b]||['seam']).forEach(id=>{(map[id]=map[id]||[]).push(b);}));
