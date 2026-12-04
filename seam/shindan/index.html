@@ -173,19 +173,58 @@ function scoreScent(p){
   return (best<0?0:best)+base+(BRAND_W[p.brand]||0);
 }
 
-function card(p,main){
-  return `<div class="${main?'':'alt'}">
+// アウトバス専用の候補（シャンプー・トリートメントとは別に選ぶ）
+const OBS = [
+ {id:'casane',name:'CASANE ヘアエマルジョン 03',brand:'CASANE',type:'ミルク',c:['pasa','damage','uneri','heat','tsuya','color','hightone','high','karamari','aging'],t:'any',f:'any',sc:'savon',scent:'ホワイトティー',why:'5種のセラミドなどを配合し、乾燥・摩擦・熱から髪を守ります。自然なツヤとなめらかな質感に。',twin:'rekera-em'},
+ {id:'rekera-em',name:'リケラ リケラエマルジョン',brand:'リケラ',type:'ミルク',c:['pasa','damage','uneri','heat','tsuya','color','hightone','high','karamari','aging'],t:'any',f:'any',sc:'fruity',scent:'フルーティフローラル',why:'やせ髪を骨格から整え、しなやかでしっとりまとまる髪へ。インバスでも使えます。',twin:'casane'},
+ {name:'リケラ リケラミスト',brand:'リケラ',type:'ミスト',c:['volume','karamari','damage','aging','pasa'],t:'thin',f:'smooth',sc:null,scent:'',why:'細い髪・軟毛に。ケラチンやCMCを補い、ドライヤーの熱を味方に補修。さらさらなのにまとまる髪へ。'},
+ {name:'リケラ リケラオイル',brand:'リケラ',type:'オイル',c:['tsuya','pasa','uneri'],t:'thick',f:'moist',sc:null,scent:'',why:'毛先までツヤを与えて、広がりやすい髪をまとめます。'},
+ {name:'いるかのせなか。オイル',brand:'髪にドラマを。',type:'オイル',c:['heat','tsuya','high'],t:'any',f:'smooth',sc:'savon',scent:'ティーサボン',why:'熱から守り、熱を味方にツヤを出す髪の美容オイル。アイロンを使う方に。'},
+ {name:'いるかのせなか。CMCミルク',brand:'髪にドラマを。',type:'ミルク',c:['pasa','damage','high','heat'],t:'any',f:'moist',sc:'savon',scent:'ティーサボン',why:'髪の内部から保湿する美容ミルク。'}
+];
+const OB_BRAND_W = Object.assign({}, BRAND_W, {'リケラ':5.5});
+
+function scoreOB(o,p){
+  let s=0;
+  const keys = mode==='hair' ? [ans.c] : CONCERNS_SHORT.find(x=>x[0]===ans.c)[2];
+  if(keys.some(k=>o.c.includes(k))) s+=6;
+  if(mode==='hair'){
+    s+= o.t==='any'?1:(o.t===ans.t?2:-2);
+    s+= o.f==='any'?1:(o.f===ans.f?2:-2);
+  } else if(o.sc && o.sc===ans.sc) s+=3;
+  if(o.own || o.brand===p.brand) s+=4;
+  return s+(OB_BRAND_W[o.brand]||0);
+}
+function pickOB(p){
+  const cands = OBS.slice();
+  const ownName = p.ob.startsWith(p.brand)||p.ob.startsWith('TOKIO') ? p.ob : `${p.brand==='髪にドラマを。'?'':p.brand+' '}${p.ob}`;
+  if(p.brand!=='CASANE' && !OBS.some(o=>o.name===p.ob)) cands.push({name:ownName,brand:p.brand,type:'',c:p.c,t:p.t,f:p.f,sc:p.sc,scent:p.scent,own:true,why:`${p.line}とそろえて使うと、香りと仕上がりがそろいます。`});
+  const r = cands.map(o=>({o,s:scoreOB(o,p)})).sort((a,b)=>b.s-a.s).map(x=>x.o);
+  const top=r[0];
+  const alt=r.find(o=>o!==top && !(top.twin && (o.id===top.twin || (top.twin==='casane' && o.brand==='CASANE'))));
+  return {top,alt};
+}
+
+function card(p,main,ob){
+  if(!main) return `<div class="alt"><div class="brand">${esc(p.brand)}</div><div class="line">${esc(p.line)}</div><p>${esc(p.why)}（香り：${esc(p.scent)}）</p></div>`;
+  return `<div>
+    <div class="step">シャンプー・トリートメント</div>
     <div class="brand">${esc(p.brand)}</div>
     <div class="line">${esc(p.line)}</div>
-    ${main?`<div><span class="tag">香り：${esc(p.scent)}</span></div>
+    <div><span class="tag">香り：${esc(p.scent)}</span></div>
     <ul class="items">
       <li><b>シャンプー</b>${esc(p.s)}</li>
       <li><b>トリートメント</b>${esc(p.tr)}</li>
-      <li><b>アウトバス</b>${esc(p.ob)}</li>
     </ul>
     <div class="reason">${esc(p.why)}</div>
-    <div class="note">アウトバスはこちらもおすすめ：${esc(p.alt)}</div>`
-    :`<p>${esc(p.why)}（香り：${esc(p.scent)}）</p>`}
+  </div>
+  <div class="alt">
+    <div class="step">アウトバス（洗い流さないトリートメント）</div>
+    <div class="line">${esc(ob.top.name)}</div>
+    ${ob.top.scent?`<div><span class="tag">香り：${esc(ob.top.scent)}</span></div>`:''}
+    <div class="reason">${esc(ob.top.why)}</div>
+    ${ob.top.twin?`<div class="note">同じタイプで香り違い：${esc(OBS.find(o=>o.id===ob.top.twin).name)}（${esc(OBS.find(o=>o.id===ob.top.twin).scent)}）</div>`:''}
+    ${ob.alt?`<div class="note">こちらもおすすめ：${esc(ob.alt.name)}</div>`:''}
   </div>`;
 }
 
@@ -194,13 +233,14 @@ function result(){
   const ranked=P.map(p=>({p,s:f(p)})).filter(x=>x.s>-99).sort((a,b)=>b.s-a.s);
   if(mode==='scent'&&ranked.length<2){const near={savon:'yasashii',citrus:'fruity',fruity:'yasashii',yasashii:'hanayaka',hanayaka:'yasashii'}[ans.sc];const keys=CONCERNS_SHORT.find(x=>x[0]===ans.c)[2];const extra=P.filter(p=>p.sc===near&&!ranked.some(r=>r.p===p)).map(p=>({p,s:Math.max(...keys.map(k=>{const i=p.c.indexOf(k);return i<0?-1:10-i*2;}))})).sort((a,b)=>b.s-a.s);if(extra[0])ranked.push(extra[0]);}
   const top=ranked[0]&&ranked[0].p, sub=ranked[1]&&ranked[1].p;
-  if(!top){ app.innerHTML=`<div class="card"><h2>ぴったりの商品が見つかりませんでした</h2><p>スタッフが直接ご提案します。下のボタンからご相談ください。</p></div>`+buttons(null); bind(); return; }
-  const text=`【ヘアケア診断の結果】\n${top.brand} ${top.line}\n・シャンプー：${top.s}\n・トリートメント：${top.tr}\n・アウトバス：${top.ob}\n\nこの商品について相談したいです。`;
+  if(!top){ app.innerHTML=`<div class="card"><h2>ぴったりの商品が見つかりませんでした</h2><p>スタッフが直接ご提案します。下のボタンからご相談ください。</p></div><div class="card">${buttons(null)}</div>`; bind(); return; }
+  const ob=pickOB(top);
+  const text=`【ヘアケア診断の結果】\n${top.brand} ${top.line}\n・シャンプー：${top.s}\n・トリートメント：${top.tr}\n・アウトバス：${ob.top.name}\n\nこの商品について相談したいです。`;
   app.innerHTML=`<div class="card">
     <div class="step">診断結果</div>
     <h2>あなたにおすすめのヘアケア</h2>
-    ${card(top,true)}
-    ${sub?`<div class="step" style="margin-top:4px">こちらもおすすめ</div>${card(sub,false)}`:''}
+    ${card(top,true,ob)}
+    ${sub?`<div class="alt"><div class="step">シャンプー・トリートメントはこちらもおすすめ</div></div>${card(sub,false)}`:''}
   </div>
   <div class="card">
     <p class="note">※最終的には、店頭でスタイリストが髪の状態を見てご提案します。オージュアはソムリエのカウンセリングでお選びいただく商品です。</p>
