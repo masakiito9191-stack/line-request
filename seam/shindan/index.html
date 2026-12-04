@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>あなたに合うヘアケア診断｜Gigi × SEAM</title>
+<meta name="robots" content="noindex">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#F5F6F7;color:#1F2328;font-family:"Hiragino Sans","Noto Sans JP",sans-serif;-webkit-text-size-adjust:100%}
+.head{background:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #E5E7EB}
+.logo{width:36px;height:36px;border-radius:18px;background:#1F2328;color:#fff;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700}
+.shop{font-size:15px;font-weight:700}
+.sub{font-size:12px;color:#5B6470}
+main{padding:16px;display:flex;flex-direction:column;gap:14px;max-width:520px;margin:0 auto}
+.card{background:#fff;border-radius:12px;padding:18px 16px;display:flex;flex-direction:column;gap:12px}
+h1{margin:0;font-size:19px;line-height:1.5}
+h2{margin:0;font-size:16px;line-height:1.5}
+p{margin:0;font-size:13px;line-height:1.7;color:#5B6470}
+.progress{height:4px;background:#E5E7EB;border-radius:2px;overflow:hidden}
+.progress i{display:block;height:100%;background:#1F2328;transition:width .25s}
+.step{font-size:12px;color:#5B6470}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{width:100%;min-height:52px;border:1px solid #D0D5DB;border-radius:10px;background:#fff;padding:12px 14px;text-align:left;font-size:15px;color:#1F2328;font-family:inherit;display:flex;flex-direction:column;gap:2px;cursor:pointer}
+.opt small{font-size:12px;color:#5B6470}
+.opt:active{background:#F0F1F3}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.big .opt{min-height:110px;align-items:center;justify-content:center;text-align:center;font-weight:700}
+.big .opt span{font-size:28px}
+.back{background:none;border:0;color:#5B6470;font-size:13px;padding:6px 0;text-align:left;font-family:inherit;cursor:pointer}
+.brand{font-size:12px;color:#5B6470;letter-spacing:.04em}
+.line{font-size:20px;font-weight:700;line-height:1.4}
+.tag{display:inline-block;font-size:12px;padding:3px 10px;border-radius:12px;background:#F3EEF8;color:#5B3C88;margin-right:6px}
+.items{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.items li{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.5}
+.items b{flex:0 0 76px;font-size:12px;color:#5B6470;font-weight:400;padding-top:2px}
+.reason{background:#F7F7F8;border-radius:8px;padding:10px 12px;font-size:13px;line-height:1.7}
+.note{font-size:12px;color:#5B6470;line-height:1.7}
+.btn{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:10px;font-size:15px;font-weight:700;text-decoration:none;border:0;font-family:inherit;cursor:pointer;width:100%}
+.btn.primary{background:#06C755;color:#fff}
+.btn.dark{background:#1F2328;color:#fff}
+.btn.ghost{background:#fff;color:#1F2328;border:1px solid #D0D5DB}
+.alt{border-top:1px solid #E5E7EB;padding-top:12px}
+.alt .line{font-size:16px}
+</style>
+</head>
+<body>
+<div class="head"><div class="logo">SEAM</div><div><div class="shop">Gigi × SEAM</div><div class="sub">あなたに合うヘアケア診断</div></div></div>
+<main id="app"></main>
+
+<script>
+const OA_ID = '@219ufifr';
+const TORIOKI_URL = 'https://liff.line.me/2012893423-w8XPAtRZ';
+
+const SCENTS = {
+  hanayaka:{label:'華やかなフローラル', sub:'ローズやジャスミンのような花の香り', icon:'🌹'},
+  yasashii:{label:'やさしい花', sub:'ふんわり控えめな花の香り', icon:'🌸'},
+  fruity:{label:'フルーティ', sub:'ピーチやベリーの甘い香り', icon:'🍑'},
+  citrus:{label:'爽やかシトラス・ハーブ', sub:'レモンやハーブのすっきりした香り', icon:'🍋'},
+  savon:{label:'せっけん・お茶', sub:'清潔感のあるやわらかい香り', icon:'🫧'}
+};
+
+// c=悩み, t=太さ(thin/thick/any), col=カラー(none/color/bleach/any), f=仕上がり(moist/smooth/any)
+const P = [
+ {id:'P01',brand:'CASANE',line:'CASANE',s:'シャンプー 01',tr:'トリートメント 02',ob:'ヘアエマルジョン 03',alt:'オージュア クエンチ セラム',why:'洗いながら補修し、5種のセラミドでうるおいとまとまりを補います。うねり・広がり・毛先のパサつきに。',scent:'ネロリ（03はホワイトティー）',sc:'yasashii',c:['uneri','pasa'],t:'thick',col:'color',f:'moist'},
+ {id:'P02',brand:'オージュア',line:'クエンチ',s:'クエンチ シャンプー モイスト',tr:'クエンチ ヘアトリートメント モイスト',ob:'クエンチ セラム',alt:'CASANE ヘアエマルジョン 03',why:'カラーやパーマでパサつく髪に、たっぷり水分を保持します。',scent:'牡丹のイメージ',sc:'yasashii',c:['pasa','damage'],t:'thin',col:'color',f:'moist'},
+ {id:'P03',brand:'バイカルテ',line:'バイカルテ（FH+ / SS+）',s:'リペアシャンプー FH+',tr:'セラムトリートメント SS+',ob:'エッセンスオイル',alt:'CASANE ヘアエマルジョン 03',why:'FH+は細くやわらかい髪向け、SS+はさらさらの指通りに。',scent:'洋梨＆フリージア／カシス＆ローズ',sc:'fruity',c:['damage','pasa','karamari'],t:'thin',col:'color',f:'smooth'},
+ {id:'P04',brand:'オージュア',line:'リペアリティ',s:'リペアリティ シャンプー',tr:'リペアリティ ヘアトリートメント',ob:'リペアリティ スーペリアエッセンス',alt:'リケラ リケラエマルジョン',why:'スカスカ・ゴワつく髪を、内側から詰まった感のある髪へ。ブリーチを楽しむ方に。',scent:'花車のイメージ',sc:'yasashii',c:['high'],t:'any',col:'bleach',f:'moist'},
+ {id:'P05',brand:'ケラスターゼ',line:'ブロンドアブソリュ',s:'BL バン ルミエール',tr:'BL マスク シカエクストリーム',ob:'BL ユイル シカエクストリーム R',alt:'CASANE ヘアエマルジョン 03',why:'ハイトーンカラー・ブリーチの悩みに応えるシリーズです。',scent:'シトラス＆フローラル',sc:'citrus',c:['hightone','high'],t:'any',col:'bleach',f:'smooth'},
+ {id:'P06',brand:'髪にドラマを。',line:'つるりんちょ。リペア',s:'つるりんちょ。シャンプー_リペア',tr:'つるりんちょ。トリートメント_リペア',ob:'いるかのせなか。オイル',alt:'いるかのせなか。CMCミルク',why:'髪の「強さ」を整えるハイダメージケアと、熱を味方にツヤを出すオイル。アイロンや縮毛矯正の熱ダメージに。',scent:'サボン／ティーサボン',sc:'savon',c:['heat','high'],t:'any',col:'any',f:'smooth'},
+ {id:'P07',brand:'オージュア',line:'フィルメロウ',s:'フィルメロウ シャンプー',tr:'フィルメロウ ヘアトリートメント',ob:'フィルメロウ ミルク',alt:'CASANE ヘアエマルジョン 03',why:'ブローやアイロンの熱で硬くなった髪を、やわらかく。',scent:'赤いバラのイメージ',sc:'hanayaka',c:['heat'],t:'thick',col:'any',f:'moist'},
+ {id:'P08',brand:'オージュア',line:'アクアヴィア',s:'アクアヴィア シャンプー',tr:'アクアヴィア ヘアトリートメント モイスト',ob:'アクアヴィア モイストセラム',alt:'CASANE ヘアエマルジョン 03',why:'くせ特有の水分の偏りを整え、うねる髪をまとまりやすく。',scent:'桜',sc:'yasashii',c:['uneri'],t:'thin',col:'any',f:'moist'},
+ {id:'P09',brand:'グローバルミルボン',line:'アンチフリッズ',s:'アンチフリッズ シャンプー',tr:'アンチフリッズ トリートメント',ob:'アンチフリッズ アウトバス',alt:'バイカルテ UH+（シャンプー）',why:'くせ毛向けのシリーズ。軽やかにまとめたい方に。',scent:'レモン＆アロエ',sc:'citrus',c:['uneri'],t:'thin',col:'any',f:'smooth'},
+ {id:'P10',brand:'サブリミック',line:'エアリーフロー',s:'エアリーフロー シャンプー',tr:'エアリーフロー トリートメント',ob:'エアリーフロー シアーオイル',alt:'ケラスターゼ DP フルイド オレオリラックス R',why:'ふんわり動き、さらりとまとまる。くせ・まとまりにくい髪に。',scent:'マグノリア・ピーチ・アールグレイ',sc:'fruity',c:['uneri'],t:'thick',col:'any',f:'smooth'},
+ {id:'P11',brand:'オージュア',line:'エクイアル',s:'エクイアル シャンプー',tr:'エクイアル ヘアトリートメント',ob:'エクイアル フォースミスト',alt:'リケラ リケラミスト',why:'根元の毛髪密度に着目し、トップがつぶれる髪をふんわり。',scent:'マグノリア ミケーリア アルバ',sc:'yasashii',c:['volume','aging'],t:'thin',col:'any',f:'smooth'},
+ {id:'P12',brand:'オージュア',line:'イミュライズ',s:'イミュライズ シャンプー',tr:'イミュライズ ヘアトリートメント',ob:'イミュライズ エクシードセラム',alt:'リケラ リケラエマルジョン',why:'年齢とともに気になるカラー・パーマのダメージに。',scent:'ローズ・ド・メイ',sc:'hanayaka',c:['aging','damage'],t:'any',col:'color',f:'moist'},
+ {id:'P13',brand:'ケラスターゼ',line:'クロノロジスト',s:'CH バン クロノロジスト R',tr:'CH マスク クロノロジスト R',ob:'CH ユイル クロノロジスト N',alt:'CASANE ヘアエマルジョン 03',why:'ケラスターゼの最高峰。頭皮から毛先まで包括的にケア。',scent:'フローラルシプレー',sc:'hanayaka',c:['aging','tsuya'],t:'thick',col:'any',f:'moist'},
+ {id:'P14',brand:'ケラスターゼ',line:'クロマアブソリュ',s:'CA バン クロマプロテクト',tr:'CA マスク クロマフィラー',ob:'CA ユイル シカグロス',alt:'CASANE ヘアエマルジョン 03',why:'すべてのカラーヘアに。色持ちとツヤを、軽やかな仕上がりで。',scent:'ネロリ＆カルダモン',sc:'yasashii',c:['color'],t:'any',col:'color',f:'smooth'},
+ {id:'P15',brand:'グローバルミルボン',line:'カラープリザーブ',s:'カラープリザーブ シャンプー',tr:'カラープリザーブ トリートメント',ob:'カラープリザーブ プライマー',alt:'CASANE ヘアエマルジョン 03',why:'ヘアカラーの褪色を少なく、みずみずしいツヤへ。',scent:'クランベリー＆ピンクデイジー',sc:'fruity',c:['color'],t:'any',col:'color',f:'moist'},
+ {id:'P16',brand:'サブリミック',line:'アクアインテンシブ',s:'アクアインテンシブ シャンプー',tr:'アクアインテンシブ トリートメント',ob:'CASANE ヘアエマルジョン 03',alt:'アクアインテンシブ マスク（週1〜2回）',why:'乾燥した髪を、うるおいで満たしてしなやかに。',scent:'白いブーケのような清潔感のある香り',sc:'yasashii',c:['pasa'],t:'any',col:'none',f:'moist'},
+ {id:'P17',brand:'システムプロフェッショナル',line:'ハイドレイト',s:'ハイドレイト シャンプー',tr:'ハイドレイト コンディショナー',ob:'ハイドレイト クエンチングミスト',alt:'リケラ リケラミスト',why:'乾燥した髪にうるおいを与えるシリーズです。',scent:'フローラル＆アンバー',sc:'hanayaka',c:['pasa'],t:'any',col:'none',f:'smooth'},
+ {id:'P18',brand:'グローバルミルボン',line:'イルミネイティング グロー',s:'イルミネイティング グロー シャンプー',tr:'イルミネイティング グロー トリートメント',ob:'イルミネイティング グロー オイル',alt:'CASANE ヘアエマルジョン 03',why:'輝きとなめらかさを求める髪に。プレミアムライン。',scent:'ジャスミンサンバック',sc:'hanayaka',c:['tsuya','karamari'],t:'any',col:'any',f:'smooth'},
+ {id:'P19',brand:'TOKIO',line:'TOKIO IE プラチナム',s:'TOKIO IE プラチナム シャンプー',tr:'TOKIO IE プラチナム トリートメント',ob:'CASANE ヘアエマルジョン 03',alt:'リケラ リケラエマルジョン',why:'ダメージによるごわつきに。軽さとしっとり感の両立。',scent:'レモングラス',sc:'citrus',c:['high','damage'],t:'any',col:'bleach',f:'moist'},
+ {id:'P20',brand:'オージュア',line:'インメトリィ',s:'インメトリィ シャンプー',tr:'インメトリィ ヘアトリートメント',ob:'インメトリィ アウトバス',alt:'CASANE ヘアエマルジョン 03',why:'くせ・ダメージに、まとまりとツヤを。',scent:'青薔薇のイメージ',sc:'hanayaka',c:['uneri','damage','tsuya'],t:'any',col:'color',f:'moist'},
+ {id:'P21',brand:'バイカルテ',line:'バイカルテ（CH+ / HS+）',s:'リペアシャンプー CH+',tr:'セラムトリートメント HS+',ob:'エッセンスミルク',alt:'CASANE ヘアエマルジョン 03',why:'CH+は普通〜太い髪向け、HS+はハイダメージの集中補修。',scent:'洋梨＆フリージア／カシス＆ローズ',sc:'fruity',c:['high','damage'],t:'thick',col:'color',f:'moist'},
+ {id:'P22',brand:'サブリミック',line:'ルミノフォース',s:'ルミノフォース シャンプー',tr:'ルミノフォース トリートメント',ob:'ルミノフォース アウトバス',alt:'CASANE ヘアエマルジョン 03',why:'サロンカラーの色つやと、しなやかさを保ちます。',scent:'ナチュラルなローズ',sc:'hanayaka',c:['color'],t:'any',col:'color',f:'moist'},
+ {id:'P23',brand:'グローバルミルボン',line:'リアウェイクン',s:'リアウェイクン シャンプー',tr:'リアウェイクン トリートメント',ob:'リアウェイクン アウトバス',alt:'CASANE ヘアエマルジョン 03',why:'年齢を重ねた髪に、ツヤとうるおいを。',scent:'ホワイトピーチ＆カモミール',sc:'fruity',c:['aging','volume'],t:'thin',col:'any',f:'smooth'},
+ {id:'P24',brand:'オージュア',line:'スムース',s:'スムース シャンプー',tr:'スムース ヘアトリートメント',ob:'スムース アウトバス',alt:'バイカルテ SS+（トリートメント）',why:'からまりやすい髪を、さらさらに。',scent:'白薔薇のイメージ',sc:'hanayaka',c:['karamari'],t:'any',col:'any',f:'smooth'},
+ {id:'P25',brand:'ケラスターゼ',line:'ディシプリン',s:'DP バン オレオ リラックス',tr:'DP マスク オレオ リラックス',ob:'DP フルイド オレオリラックス R',alt:'CASANE ヘアエマルジョン 03',why:'くせ毛・まとまりケア。太くて多い髪をしっとり落ち着かせます。',scent:'フローラル フルーティ ムスク',sc:'fruity',c:['uneri'],t:'thick',col:'any',f:'moist'}
+];
+
+const CONCERNS = [
+ ['pasa','パサつき・乾燥'],['uneri','うねり・くせ・広がり'],['damage','カラー・パーマのダメージ'],
+ ['high','ハイダメージ（ブリーチ・スカスカ）'],['heat','アイロン・縮毛矯正の熱ダメージ'],
+ ['color','カラーの色持ち'],['hightone','ハイトーンの色を保ちたい'],['volume','ボリューム・トップがつぶれる'],
+ ['aging','年齢による髪の変化'],['tsuya','ツヤがほしい'],['karamari','からまり・指通り']
+];
+const CONCERNS_SHORT = [
+ ['pasa','パサつき・乾燥',['pasa']],['uneri','うねり・くせ',['uneri']],
+ ['damage','ダメージ',['damage','high','heat']],['volume','ボリューム・年齢',['volume','aging']],
+ ['color','カラー・ツヤ',['color','hightone','tsuya','karamari']]
+];
+
+const HAIR_Q = [
+ {key:'c',title:'いちばん気になるお悩みは？',opts:CONCERNS.map(([v,l])=>({v,l}))},
+ {key:'t',title:'髪の太さは？',opts:[{v:'thin',l:'細い・やわらかい'},{v:'thick',l:'普通〜太い・しっかり'}]},
+ {key:'col',title:'カラーはしていますか？',opts:[{v:'none',l:'していない'},{v:'color',l:'カラーをしている'},{v:'bleach',l:'ブリーチをしている'}]},
+ {key:'f',title:'好きな仕上がりは？',opts:[{v:'moist',l:'しっとりまとまる'},{v:'smooth',l:'さらっと軽い'}]}
+];
+const SCENT_Q = [
+ {key:'sc',title:'好きな香りは？',opts:Object.entries(SCENTS).map(([v,o])=>({v,l:o.icon+' '+o.label,s:o.sub}))},
+ {key:'c',title:'いちばん気になるお悩みは？',opts:CONCERNS_SHORT.map(([v,l])=>({v,l}))}
+];
+
+let mode=null, step=0, ans={};
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function start(){
+  mode=null;step=0;ans={};
+  app.innerHTML=`<div class="card">
+    <h1>あなたに合う<br>シャンプー・トリートメント・アウトバスを診断</h1>
+    <p>いくつかの質問に答えるだけで、Gigi × SEAMで扱っているヘアケアの中からおすすめをご提案します。</p>
+  </div>
+  <div class="card"><h2>どちらで選びますか？</h2>
+    <div class="big">
+      <button class="opt" data-m="hair"><span>💇‍♀️</span>髪質から選ぶ</button>
+      <button class="opt" data-m="scent"><span>🌸</span>香りから選ぶ</button>
+    </div></div>`;
+  app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;render();});
+  scrollTo(0,0);
+}
+
+function render(){
+  const Q=mode==='hair'?HAIR_Q:SCENT_Q;
+  if(step>=Q.length) return result();
+  const q=Q[step];
+  app.innerHTML=`<div class="card">
+    <div class="step">${mode==='hair'?'髪質から選ぶ':'香りから選ぶ'}　${step+1} / ${Q.length}</div>
+    <div class="progress"><i style="width:${(step)/Q.length*100}%"></i></div>
+    <h2>${q.title}</h2>
+    <div class="opts">${q.opts.map(o=>`<button class="opt" data-v="${o.v}">${esc(o.l)}${o.s?`<small>${esc(o.s)}</small>`:''}</button>`).join('')}</div>
+    <button class="back" id="back">← 戻る</button></div>`;
+  app.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{ans[q.key]=b.dataset.v;step++;render();});
+  document.getElementById('back').onclick=()=>{ if(step===0) start(); else {step--;render();} };
+  scrollTo(0,0);
+}
+
+function scoreHair(p){
+  let s=0;
+  const i=p.c.indexOf(ans.c);
+  if(i<0) return -99;
+  s+=10-i*2;
+  if(p.t!=='any') s+= p.t===ans.t?3:-3;
+  if(p.col!=='any'){
+    if(p.col===ans.col) s+=3;
+    else if(p.col==='color'&&ans.col==='bleach') s+=1;
+    else if(p.col==='bleach'&&ans.col==='color') s-=1;
+    else s-=3;
+  }
+  if(p.f!=='any') s+= p.f===ans.f?2:-2;
+  return s;
+}
+function scoreScent(p){
+  if(p.sc!==ans.sc) return -99;
+  const keys=CONCERNS_SHORT.find(x=>x[0]===ans.c)[2];
+  let best=-1;
+  keys.forEach(k=>{const i=p.c.indexOf(k); if(i>=0) best=Math.max(best,10-i*2);});
+  return best<0?0:best;
+}
+
+function card(p,main){
+  return `<div class="${main?'':'alt'}">
+    <div class="brand">${esc(p.brand)}</div>
+    <div class="line">${esc(p.line)}</div>
+    ${main?`<div><span class="tag">香り：${esc(p.scent)}</span></div>
+    <ul class="items">
+      <li><b>シャンプー</b>${esc(p.s)}</li>
+      <li><b>トリートメント</b>${esc(p.tr)}</li>
+      <li><b>アウトバス</b>${esc(p.ob)}</li>
+    </ul>
+    <div class="reason">${esc(p.why)}</div>
+    <div class="note">アウトバスはこちらもおすすめ：${esc(p.alt)}</div>`
+    :`<p>${esc(p.why)}（香り：${esc(p.scent)}）</p>`}
+  </div>`;
+}
+
+function result(){
+  const f=mode==='hair'?scoreHair:scoreScent;
+  const ranked=P.map(p=>({p,s:f(p)})).filter(x=>x.s>-99).sort((a,b)=>b.s-a.s);
+  const top=ranked[0]&&ranked[0].p, sub=ranked[1]&&ranked[1].p;
+  if(!top){ app.innerHTML=`<div class="card"><h2>ぴったりの商品が見つかりませんでした</h2><p>スタッフが直接ご提案します。下のボタンからご相談ください。</p></div>`+buttons(null); bind(); return; }
+  const text=`【ヘアケア診断の結果】\n${top.brand} ${top.line}\n・シャンプー：${top.s}\n・トリートメント：${top.tr}\n・アウトバス：${top.ob}\n\nこの商品について相談したいです。`;
+  app.innerHTML=`<div class="card">
+    <div class="step">診断結果</div>
+    <h2>あなたにおすすめのヘアケア</h2>
+    ${card(top,true)}
+    ${sub?`<div class="step" style="margin-top:4px">こちらもおすすめ</div>${card(sub,false)}`:''}
+  </div>
+  <div class="card">
+    <p class="note">※最終的には、店頭でスタイリストが髪の状態を見てご提案します。オージュアはソムリエのカウンセリングでお選びいただく商品です。</p>
+    ${buttons(text)}
+  </div>`;
+  bind();
+  scrollTo(0,0);
+}
+function buttons(text){
+  const msg=text||'ヘアケアについて相談したいです。';
+  return `<div class="opts">
+    <a class="btn primary" href="https://line.me/R/oaMessage/${encodeURIComponent(OA_ID)}/?${encodeURIComponent(msg)}">この結果をお店に送って相談する</a>
+    <a class="btn dark" href="${TORIOKI_URL}">取り置き・お取り寄せをする</a>
+    <button class="btn ghost" id="again">もう一度診断する</button></div>`;
+}
+function bind(){ const a=document.getElementById('again'); if(a) a.onclick=start; }
+
+start();
+</script>
+</body>
+</html>
