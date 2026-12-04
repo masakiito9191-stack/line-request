@@ -227,7 +227,6 @@ function card(p,main,ob){
     <div class="line">${esc(ob.top.name)}</div>
     ${ob.top.scent?`<div><span class="tag">香り：${esc(ob.top.scent)}</span></div>`:''}
     <div class="reason">${esc(ob.top.why)}</div>
-    ${ob.top.twin?`<div class="note">同じタイプで香り違い：${esc(OBS.find(o=>o.id===ob.top.twin).name)}（${esc(OBS.find(o=>o.id===ob.top.twin).scent)}）</div>`:''}
     ${ob.alt?`<div class="note">こちらもおすすめ：${esc(ob.alt.name)}</div>`:''}
   </div>`;
 }
