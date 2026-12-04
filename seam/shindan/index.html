@@ -34,7 +34,7 @@ p{margin:0;font-size:13px;line-height:1.7;color:#5B6470}
 .tag{display:inline-block;font-size:12px;padding:3px 10px;border-radius:12px;background:#F3EEF8;color:#5B3C88;margin-right:6px}
 .items{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
 .items li{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.5}
-.items b{flex:0 0 76px;font-size:12px;color:#5B6470;font-weight:400;padding-top:2px}
+.items b{flex:0 0 96px;font-size:12px;color:#5B6470;font-weight:400;padding-top:2px}
 .reason{background:#F7F7F8;border-radius:8px;padding:10px 12px;font-size:13px;line-height:1.7}
 .note{font-size:12px;color:#5B6470;line-height:1.7}
 .btn{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:10px;font-size:15px;font-weight:700;text-decoration:none;border:0;font-family:inherit;cursor:pointer;width:100%}
@@ -71,7 +71,7 @@ const P = [
  {id:'P06',brand:'髪にドラマを。',line:'つるりんちょ。リペア',s:'つるりんちょ。シャンプー_リペア',tr:'つるりんちょ。トリートメント_リペア',ob:'いるかのせなか。オイル',alt:'いるかのせなか。CMCミルク',why:'髪の「強さ」を整えるハイダメージケアと、熱を味方にツヤを出すオイル。アイロンや縮毛矯正の熱ダメージに。',scent:'サボン／ティーサボン',sc:'savon',c:['heat','high'],t:'any',col:'any',f:'smooth'},
  {id:'P07',brand:'オージュア',line:'フィルメロウ',s:'フィルメロウ シャンプー',tr:'フィルメロウ ヘアトリートメント',ob:'フィルメロウ ミルク',alt:'CASANE ヘアエマルジョン 03',why:'ブローやアイロンの熱で硬くなった髪を、やわらかく。',scent:'赤いバラのイメージ',sc:'hanayaka',c:['heat'],t:'thick',col:'any',f:'moist'},
  {id:'P08',brand:'オージュア',line:'アクアヴィア',s:'アクアヴィア シャンプー',tr:'アクアヴィア ヘアトリートメント モイスト',ob:'アクアヴィア モイストセラム',alt:'CASANE ヘアエマルジョン 03',why:'くせ特有の水分の偏りを整え、うねる髪をまとまりやすく。',scent:'桜',sc:'yasashii',c:['uneri'],t:'thin',col:'any',f:'moist'},
- {id:'P09',brand:'グローバルミルボン',line:'アンチフリッズ',s:'アンチフリッズ シャンプー',tr:'アンチフリッズ トリートメント',ob:'アンチフリッズ アウトバス',alt:'バイカルテ UH+（シャンプー）',why:'くせ毛向けのシリーズ。軽やかにまとめたい方に。',scent:'レモン＆アロエ',sc:'citrus',c:['uneri'],t:'thin',col:'any',f:'smooth'},
+ {id:'P09',brand:'グローバルミルボン',line:'アンチフリッズ',s:'アンチフリッズ シャンプー',tr:'アンチフリッズ トリートメント',ob:'アンチフリッズ アウトバス',alt:'CASANE ヘアエマルジョン 03',why:'くせ毛向けのシリーズ。軽やかにまとめたい方に。',scent:'レモン＆アロエ',sc:'citrus',c:['uneri'],t:'thin',col:'any',f:'smooth'},
  {id:'P10',brand:'サブリミック',line:'エアリーフロー',s:'エアリーフロー シャンプー',tr:'エアリーフロー トリートメント',ob:'エアリーフロー シアーオイル',alt:'ケラスターゼ DP フルイド オレオリラックス R',why:'ふんわり動き、さらりとまとまる。くせ・まとまりにくい髪に。',scent:'マグノリア・ピーチ・アールグレイ',sc:'fruity',c:['uneri'],t:'thick',col:'any',f:'smooth'},
  {id:'P11',brand:'オージュア',line:'エクイアル',s:'エクイアル シャンプー',tr:'エクイアル ヘアトリートメント',ob:'エクイアル フォースミスト',alt:'リケラ リケラミスト',why:'根元の毛髪密度に着目し、トップがつぶれる髪をふんわり。',scent:'マグノリア ミケーリア アルバ',sc:'yasashii',c:['volume','aging'],t:'thin',col:'any',f:'smooth'},
  {id:'P12',brand:'オージュア',line:'イミュライズ',s:'イミュライズ シャンプー',tr:'イミュライズ ヘアトリートメント',ob:'イミュライズ エクシードセラム',alt:'リケラ リケラエマルジョン',why:'年齢とともに気になるカラー・パーマのダメージに。',scent:'ローズ・ド・メイ',sc:'hanayaka',c:['aging','damage'],t:'any',col:'color',f:'moist'},
@@ -86,7 +86,7 @@ const P = [
  {id:'P21',brand:'バイカルテ',line:'バイカルテ（CH+ / HS+）',s:'リペアシャンプー CH+',tr:'セラムトリートメント HS+',ob:'エッセンスミルク',alt:'CASANE ヘアエマルジョン 03',why:'CH+は普通〜太い髪向け、HS+はハイダメージの集中補修。',scent:'洋梨＆フリージア／カシス＆ローズ',sc:'fruity',c:['high','damage'],t:'thick',col:'color',f:'moist'},
  {id:'P22',brand:'サブリミック',line:'ルミノフォース',s:'ルミノフォース シャンプー',tr:'ルミノフォース トリートメント',ob:'ルミノフォース アウトバス',alt:'CASANE ヘアエマルジョン 03',why:'サロンカラーの色つやと、しなやかさを保ちます。',scent:'ナチュラルなローズ',sc:'hanayaka',c:['color'],t:'any',col:'color',f:'moist'},
  {id:'P23',brand:'グローバルミルボン',line:'リアウェイクン',s:'リアウェイクン シャンプー',tr:'リアウェイクン トリートメント',ob:'リアウェイクン アウトバス',alt:'CASANE ヘアエマルジョン 03',why:'年齢を重ねた髪に、ツヤとうるおいを。',scent:'ホワイトピーチ＆カモミール',sc:'fruity',c:['aging','volume'],t:'thin',col:'any',f:'smooth'},
- {id:'P24',brand:'オージュア',line:'スムース',s:'スムース シャンプー',tr:'スムース ヘアトリートメント',ob:'スムース アウトバス',alt:'バイカルテ SS+（トリートメント）',why:'からまりやすい髪を、さらさらに。',scent:'白薔薇のイメージ',sc:'hanayaka',c:['karamari'],t:'any',col:'any',f:'smooth'},
+ {id:'P24',brand:'オージュア',line:'スムース',s:'スムース シャンプー',tr:'スムース ヘアトリートメント',ob:'スムース アウトバス',alt:'バイカルテ エッセンスオイル',why:'からまりやすい髪を、さらさらに。',scent:'白薔薇のイメージ',sc:'hanayaka',c:['karamari'],t:'any',col:'any',f:'smooth'},
  {id:'P25',brand:'ケラスターゼ',line:'ディシプリン',s:'DP バン オレオ リラックス',tr:'DP マスク オレオ リラックス',ob:'DP フルイド オレオリラックス R',alt:'CASANE ヘアエマルジョン 03',why:'くせ毛・まとまりケア。太くて多い髪をしっとり落ち着かせます。',scent:'フローラル フルーティ ムスク',sc:'fruity',c:['uneri'],t:'thick',col:'any',f:'moist'}
 ];
 
