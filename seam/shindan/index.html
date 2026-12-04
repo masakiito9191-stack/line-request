@@ -113,7 +113,9 @@ const HAIR_Q = [
 ];
 const SCENT_Q = [
  {key:'sc',title:'好きな香りは？',opts:Object.entries(SCENTS).map(([v,o])=>({v,l:o.icon+' '+o.label,s:o.sub}))},
- {key:'c',title:'いちばん気になるお悩みは？',opts:CONCERNS_SHORT.map(([v,l])=>({v,l}))}
+ {key:'c',title:'いちばん気になるお悩みは？',opts:CONCERNS_SHORT.map(([v,l])=>({v,l}))},
+ HAIR_Q[1],
+ HAIR_Q[3]
 ];
 
 let mode=null, step=0, ans={};
@@ -170,7 +172,10 @@ function scoreScent(p){
   const keys=CONCERNS_SHORT.find(x=>x[0]===ans.c)[2];
   let best=-1;
   keys.forEach(k=>{const i=p.c.indexOf(k); if(i>=0) best=Math.max(best,10-i*2);});
-  return (best<0?0:best)+base+(BRAND_W[p.brand]||0);
+  let s=(best<0?0:best)+base+(BRAND_W[p.brand]||0);
+  s+= p.t==='any'?1:(p.t===ans.t?3:-3);
+  s+= p.f==='any'?1:(p.f===ans.f?2:-2);
+  return s;
 }
 
 // アウトバス専用の候補（シャンプー・トリートメントとは別に選ぶ）
@@ -188,10 +193,9 @@ function scoreOB(o,p){
   let s=0;
   const keys = mode==='hair' ? [ans.c] : CONCERNS_SHORT.find(x=>x[0]===ans.c)[2];
   if(keys.some(k=>o.c.includes(k))) s+=6;
-  if(mode==='hair'){
-    s+= o.t==='any'?1:(o.t===ans.t?2:-2);
-    s+= o.f==='any'?1:(o.f===ans.f?2:-2);
-  } else if(o.sc && o.sc===ans.sc) s+=3;
+  s+= o.t==='any'?1:(o.t===ans.t?2:-2);
+  s+= o.f==='any'?1:(o.f===ans.f?2:-2);
+  if(mode==='scent' && o.sc && o.sc===ans.sc) s+=3;
   if(o.own || o.brand===p.brand) s+=4;
   return s+(OB_BRAND_W[o.brand]||0);
 }
