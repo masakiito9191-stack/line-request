@@ -51,9 +51,13 @@ p{margin:0;font-size:13px;line-height:1.7;color:#5B6470}
 <div class="head"><div class="logo">Gigi</div><div><div class="shop">Gigi Group</div><div class="sub">あなたに合うヘアケア診断</div></div></div>
 <main id="app"></main>
 
+<script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
 <script>
 const OA_ID = '@219ufifr';
 const TORIOKI_URL = 'https://liff.line.me/2012893423-w8XPAtRZ';
+const LIFF_ID = '2012893423-bQId4yBl';
+const IN_LINE = / Line\//i.test(navigator.userAgent);
+let liffReady = false;
 
 const SCENTS = {
   hanayaka:{label:'華やかなフローラル', sub:'ローズやジャスミンのような花の香り', icon:'🌹'},
@@ -160,7 +164,7 @@ function start(){
 
 function render(){
   const Q=mode==='scent'?SCENT_Q:mode==='ob'?OB_Q:HAIR_Q;
-  if(step>=Q.length) return result();
+  if(step>=Q.length) return gate();
   const q=Q[step];
   app.innerHTML=`<div class="card">
     <div class="step">${MODE_LABEL[mode]}　${step+1} / ${Q.length}</div>
@@ -327,9 +331,37 @@ function buttons(text){
     <a class="btn primary" href="https://line.me/R/oaMessage/${encodeURIComponent(OA_ID)}/?${encodeURIComponent(msg)}">この結果をお店に送って相談する</a>
     <button class="btn ghost" id="again">もう一度診断する</button></div>`;
 }
+function unlocked(){ return IN_LINE || !liffReady || (window.liff && liff.isLoggedIn()); }
+function gate(){
+  if(unlocked()) return result();
+  app.innerHTML=`<div class="card" style="text-align:center;align-items:center">
+    <div class="step">${MODE_LABEL[mode]}</div>
+    <h2>診断結果が出ました！</h2>
+    <p>LINEで友だち追加すると、結果をご覧いただけます。<br>取り置き・お取り寄せや、新商品のお知らせも受け取れます。</p>
+    <button class="btn primary" id="lineLogin">LINEで結果を見る</button>
+    <button class="back" id="back">← 戻る</button></div>`;
+  document.getElementById('lineLogin').onclick=()=>{
+    try{ localStorage.setItem('shindan_pending', JSON.stringify({mode,ans})); }catch(e){}
+    liff.login({redirectUri: location.origin+location.pathname});
+  };
+  document.getElementById('back').onclick=()=>{ step--; render(); };
+  scrollTo(0,0);
+}
+function boot(){
+  let pend=null; try{ pend=JSON.parse(localStorage.getItem('shindan_pending')||'null'); }catch(e){}
+  if(pend && unlocked()){
+    try{ localStorage.removeItem('shindan_pending'); }catch(e){}
+    mode=pend.mode; ans=pend.ans||{}; step=99;
+    if(location.search) history.replaceState(null,'',location.pathname);
+    return result();
+  }
+  start();
+}
 function bind(){ const a=document.getElementById('again'); if(a) a.onclick=start; }
 
-start();
+if(window.liff && !IN_LINE){
+  liff.init({liffId:LIFF_ID}).then(()=>{ liffReady=true; boot(); }).catch(()=>{ liffReady=false; boot(); });
+} else { boot(); }
 </script>
 </body>
 </html>
