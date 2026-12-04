@@ -97,9 +97,9 @@ const P = [
  {id:'P30',brand:'COTA',line:'コタ アイ ケア 5',s:'アイ ケア シャンプー 5',tr:'アイ ケア トリートメント 5',ob:'',alt:'',why:'パサつきやすい髪を、みずみずしい髪に。',scent:'ジャスミン',sc:'hanayaka',c:['pasa','damage','tsuya'],t:'any',col:'any',f:'smooth'},
  {id:'P31',brand:'COTA',line:'コタ アイ ケア 7',s:'アイ ケア シャンプー 7',tr:'アイ ケア トリートメント 7',ob:'',alt:'',why:'広がりやすい髪を、しっとりまとまる髪に。',scent:'フルーティローズブーケ',sc:'fruity',c:['uneri','pasa','aging'],t:'any',col:'any',f:'moist'},
  {id:'P32',brand:'COTA',line:'コタ アイ ケア 9',s:'アイ ケア シャンプー 9',tr:'アイ ケア トリートメント 9',ob:'',alt:'',why:'シリーズで一番しっとりした仕上がり。太くて多い髪、傷みが気になる髪に。',scent:'ローズ',sc:'hanayaka',c:['uneri','damage','high'],t:'thick',col:'any',f:'moist'},
- {id:'P33',brand:'エクラリティ',line:'エクラリティ CXグロウ',s:'CXグロウ シャンプー',tr:'CXグロウ トリートメント',ob:'',alt:'',why:'ふにゃっとした軟毛や絡まりやすい細毛を、毛先までハリとツヤのあるサラサラヘアに。',scent:'',sc:null,c:['volume','karamari','tsuya'],t:'thin',col:'any',f:'smooth'},
- {id:'P34',brand:'エクラリティ',line:'エクラリティ HXモイスチャー',s:'HXモイスチャー シャンプー',tr:'HXモイスチャー トリートメント',ob:'',alt:'',why:'ゴワついた髪にうるおいを与え、毛先まで広がりを抑えたしっとりやわらかな髪に。',scent:'',sc:null,c:['pasa','uneri','heat'],t:'thick',col:'any',f:'moist'},
- {id:'P35',brand:'エクラリティ',line:'エクラリティ フォーブリーチ',s:'フォーブリーチ シャンプー',tr:'フォーブリーチ トリートメント',ob:'',alt:'',why:'ブリーチした髪に。カラーを保ちつつ、ツヤやかでしっとりした髪に。',scent:'',sc:null,c:['high','hightone','color'],t:'any',col:'bleach',f:'moist'}
+ {id:'P33',brand:'エクラリティ',line:'エクラリティ CXグロウ',s:'CXグロウ シャンプー',tr:'CXグロウ トリートメント',ob:'',alt:'',why:'ふにゃっとした軟毛や絡まりやすい細毛を、毛先までハリとツヤのあるサラサラヘアに。',scent:'アイリスとペアー（洋梨）を基調とした瑞々しい香り',sc:'fruity',c:['volume','karamari','tsuya'],t:'thin',col:'any',f:'smooth'},
+ {id:'P34',brand:'エクラリティ',line:'エクラリティ HXモイスチャー',s:'HXモイスチャー シャンプー',tr:'HXモイスチャー トリートメント',ob:'',alt:'',why:'ゴワついた髪にうるおいを与え、毛先まで広がりを抑えたしっとりやわらかな髪に。',scent:'アイリスとペアー（洋梨）を基調とした瑞々しい香り',sc:'fruity',c:['pasa','uneri','heat'],t:'thick',col:'any',f:'moist'},
+ {id:'P35',brand:'エクラリティ',line:'エクラリティ フォーブリーチ',s:'フォーブリーチ シャンプー',tr:'フォーブリーチ トリートメント',ob:'',alt:'',why:'ブリーチした髪に。カラーを保ちつつ、ツヤやかでしっとりした髪に。',scent:'アイリスとペアー（洋梨）を基調とした瑞々しい香り',sc:'fruity',c:['high','hightone','color'],t:'any',col:'bleach',f:'moist'}
 ];
 const BRAND_W = {'オージュア':4,'バイカルテ':5,'CASANE':6.5,'髪にドラマを。':1.5,'グローバルミルボン':0,'サブリミック':0.5,'システムプロフェッショナル':2,'ケラスターゼ':-3,'TOKIO':-2,'COTA':3.4,'エクラリティ':2,'リプター':2};
 
@@ -206,8 +206,8 @@ const OBS = [
  {name:'いるかのせなか。CMCミルク',brand:'髪にドラマを。',type:'ミルク',c:['pasa','damage','high','heat'],t:'any',f:'moist',sc:'savon',scent:'ティーサボン',why:'髪の内部から保湿する美容ミルク。'}
 ];
 OBS.push(
- {name:'エクラリティ ダイヤボンドセラム',brand:'エクラリティ',type:'セラム',c:['color','tsuya','hightone','karamari'],t:'any',f:'smooth',sc:null,scent:'',why:'カラーのツヤや色味をきれいに見せるオイル系セラム。毛先まで均一なサラサラ感に。'},
- {name:'エクラリティ ダイヤボンドエマルジョン',brand:'エクラリティ',type:'ミルク',c:['pasa','damage','high','uneri'],t:'any',f:'moist',sc:null,scent:'',why:'髪の表面をシールドする「ダイヤボンドMEA」技術で、傷つきにくい髪に。'}
+ {name:'エクラリティ ダイヤボンドセラム',brand:'エクラリティ',type:'セラム',c:['color','tsuya','hightone','karamari'],t:'any',f:'smooth',sc:'fruity',scent:'アイリスとペアー（洋梨）を基調とした瑞々しい香り',why:'カラーのツヤや色味をきれいに見せるオイル系セラム。毛先まで均一なサラサラ感に。'},
+ {name:'エクラリティ ダイヤボンドエマルジョン',brand:'エクラリティ',type:'ミルク',c:['pasa','damage','high','uneri'],t:'any',f:'moist',sc:'fruity',scent:'アイリスとペアー（洋梨）を基調とした瑞々しい香り',why:'髪の表面をシールドする「ダイヤボンドMEA」技術で、傷つきにくい髪に。'}
 );
 const OB_BRAND_W = Object.assign({}, BRAND_W, {'CASANE':2.5,'リケラ':2.5,'髪にドラマを。':2.5});
 
