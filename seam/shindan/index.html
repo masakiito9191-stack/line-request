@@ -368,7 +368,8 @@ function buttons(text){
 let isFriend=null, cameBack=false;
 const LIFF_URL='https://liff.line.me/'+LIFF_ID;
 let friendErr=false, friendClicked=false;
-async function checkFriend(){ try{ const r=await liff.getFriendship(); isFriend=!!r.friendFlag; friendErr=false; }catch(e){ friendErr=true; isFriend=false; track('shindan_friend_error',{msg:String(e&&e.message||e).slice(0,80)}); } return isFriend; }
+try{ friendClicked=localStorage.getItem('shindan_fc')==='1'; }catch(e){}
+async function checkFriend(){ try{ const r=await liff.getFriendship(); isFriend=!!r.friendFlag; friendErr=false; }catch(e){ friendErr=true; isFriend=friendClicked; track('shindan_friend_error',{msg:String(e&&e.message||e).slice(0,80)}); } return isFriend; }
 function track(name,params){ try{ if(window.gtag) gtag('event',name,Object.assign({mode:mode||''},params||{})); }catch(e){} }
 const encAns=()=>encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify({mode,ans})))));
 /* 結果を見られるのは「LINEでログイン済み かつ 公式LINEの友だち」のときだけ */
@@ -399,10 +400,11 @@ function friendGate(){
   track('shindan_friend_gate');
   app.innerHTML=`<div class="card" style="text-align:center;align-items:center">${head()}
     <p>Gigi × SEAMの公式LINEを友だち追加すると、結果をご覧いただけます。</p>
+    <p style="font-size:13px;color:#666">追加後にトーク画面が開いたら、画面下のメニュー「HAIR CARE」を押すと、回答はそのままで結果が表示されます。</p>
     <a class="btn primary" id="addFriend" href="https://line.me/R/ti/p/${encodeURIComponent(OA_ID)}">友だち追加する</a>
     <button class="btn ghost" id="added">追加したので結果を見る</button>
     <button class="back" id="back">← 戻る</button></div>`;
-  document.getElementById('addFriend').onclick=()=>{ friendClicked=true; track('shindan_friend_click'); };
+  document.getElementById('addFriend').onclick=()=>{ friendClicked=true; try{ localStorage.setItem('shindan_fc','1'); }catch(e){} track('shindan_friend_click'); };
   document.getElementById('added').onclick=async()=>{
     await checkFriend();
     /* 友だち確認そのものがエラーの時だけは、追加ボタンを押していれば通す */
@@ -428,7 +430,7 @@ function boot(){
   let pend=null;
   /* LINEから戻ってきた時・LINEアプリで開き直した時は、URLの r に回答が入っている */
   try{ const r=new URLSearchParams(location.search).get('r'); if(r){ pend=JSON.parse(decodeURIComponent(escape(atob(r)))); cameBack=!(liffReady && liff.isInClient()); } }catch(e){}
-  if(!pend){ try{ pend=JSON.parse(localStorage.getItem('shindan_pending')||'null'); }catch(e){} if(pend && (!unlocked() || (pend.t && Date.now()-pend.t>3*864e5))) pend=null; }
+  if(!pend){ try{ pend=JSON.parse(localStorage.getItem('shindan_pending')||'null'); }catch(e){} if(pend && (!(liffReady && liff.isLoggedIn()) || (pend.t && Date.now()-pend.t>3*864e5))) pend=null; }
   if(pend){
     try{ localStorage.removeItem('shindan_pending'); }catch(e){}
     mode=pend.mode; ans=pend.ans||{};
