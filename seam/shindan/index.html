@@ -375,8 +375,34 @@ const encAns=()=>encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.string
 /* 結果を見られるのは「LINEでログイン済み かつ 公式LINEの友だち」のときだけ */
 function unlocked(){ return !!(liffReady && window.liff && liff.isLoggedIn() && isFriend===true); }
 function head(){ return `<div class="step">${MODE_LABEL[mode]}</div><h2>診断結果が出ました！</h2>`; }
+
+/* 友だち追加時にトークへ結果を送るため、結果の要点をサーバーに保存する */
+const SAVE_API='https://gigi-seam-line.netlify.app/api/save';
+const photoKey=(b,n)=>(n&&n.includes('クチュール'))?'cota-couture':(PHOTO[b]||'');
+function summary(){
+  try{
+    if(mode==='ob'){ const ob=pickOB(null); return {title:'あなたにおすすめのアウトバス',brand:ob.top.brand||'',line:ob.top.name,scent:ob.top.scent||'',photo:photoKey(ob.top.brand,ob.top.name),items:[['アウトバス',ob.top.name]]}; }
+    const f=mode==='scent'?scoreScent:scoreHair;
+    const ranked=P.map(p=>({p,s:f(p)})).filter(x=>x.s>-99).sort((a,b)=>b.s-a.s);
+    const top=ranked[0]&&ranked[0].p; if(!top) return null;
+    const ob=mode==='st'?null:pickOB(top);
+    const items=[['シャンプー',top.s],['トリートメント',top.tr]]; if(ob) items.push(['アウトバス',ob.top.name]);
+    return {title:mode==='st'?'あなたにおすすめのシャンプー・トリートメント':'あなたにおすすめのヘアケア',brand:top.brand,line:top.line,scent:top.scent||'',photo:photoKey(top.brand,top.line),items};
+  }catch(e){ return null; }
+}
+let savedKey='';
+async function saveResult(){
+  try{
+    if(!(liffReady && liff.isLoggedIn())) return;
+    const r=summary(); if(!r) return;
+    const k=JSON.stringify(r); if(k===savedKey) return; savedKey=k;
+    const idToken=liff.getIDToken(); if(!idToken) return;
+    await fetch(SAVE_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({idToken,result:r}),keepalive:true});
+  }catch(e){}
+}
 function gate(){
   step=qset().length;
+  saveResult();
   if(unlocked()){ track('shindan_result'); try{ localStorage.removeItem('shindan_pending'); }catch(e){} return result(); }
   /* 友だち追加でトーク画面に移っても、次に開いた時に結果を出せるよう回答を残す */
   try{ localStorage.setItem('shindan_pending', JSON.stringify({mode,ans,t:Date.now()})); }catch(e){}
