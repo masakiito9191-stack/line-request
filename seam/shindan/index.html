@@ -395,7 +395,7 @@ async function saveResult(){
   try{
     if(!(liffReady && liff.isLoggedIn())) return;
     const r=summary(); if(!r) return;
-    const k=JSON.stringify(r); if(k===savedKey) return; savedKey=k;
+    r.r=btoa(unescape(encodeURIComponent(JSON.stringify({mode,ans})))); const k=JSON.stringify(r); if(k===savedKey) return; savedKey=k;
     const idToken=liff.getIDToken(); if(!idToken) return;
     await fetch(SAVE_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({idToken,result:r}),keepalive:true});
   }catch(e){}
@@ -410,7 +410,7 @@ function gate(){
   if(!liffReady || cameBack) return stuckGate();
   track('shindan_gate');
   app.innerHTML=`<div class="card" style="text-align:center;align-items:center">${head()}
-    <p>LINEで友だち追加すると、結果をご覧いただけます。<br>取り置き・お取り寄せや、新商品のお知らせも受け取れます。</p>
+    <p>LINEで友だち追加すると、結果をご覧いただけます。<br>トークにもおすすめ商品のカードが届きます。</p>
     <button class="btn primary" id="lineLogin">LINEで友だち追加して結果を見る</button>
     <button class="back" id="back">← 戻る</button></div>`;
   document.getElementById('lineLogin').onclick=()=>{
@@ -425,15 +425,14 @@ function gate(){
 function friendGate(){
   track('shindan_friend_gate');
   app.innerHTML=`<div class="card" style="text-align:center;align-items:center">${head()}
-    <p>Gigi × SEAMの公式LINEを友だち追加すると、結果をご覧いただけます。</p>
-    <p style="font-size:13px;color:#666">追加後にトーク画面が開いたら、画面下のメニュー「HAIR CARE」を押すと、回答はそのままで結果が表示されます。</p>
-    <a class="btn primary" id="addFriend" href="https://line.me/R/ti/p/${encodeURIComponent(OA_ID)}">友だち追加する</a>
-    <button class="btn ghost" id="added">追加したので結果を見る</button>
+    <p>Gigi × SEAMの公式LINEを友だち追加すると、<b>トークに診断結果が届きます</b>。</p>
+    <a class="btn primary" id="addFriend" href="https://line.me/R/ti/p/${encodeURIComponent(OA_ID)}">友だち追加して結果を受け取る</a>
+    <p style="font-size:12px;color:#888;margin-top:8px">追加すると自動でトーク画面に移り、おすすめ商品のカードが届きます。</p>
+    <button class="btn ghost" id="added">すでに追加済みの方はこちら</button>
     <button class="back" id="back">← 戻る</button></div>`;
   document.getElementById('addFriend').onclick=()=>{ friendClicked=true; try{ localStorage.setItem('shindan_fc','1'); }catch(e){} track('shindan_friend_click'); };
   document.getElementById('added').onclick=async()=>{
     await checkFriend();
-    /* 友だち確認そのものがエラーの時だけは、追加ボタンを押していれば通す */
     if(!isFriend && friendErr && friendClicked){ isFriend=true; }
     if(isFriend){ track('shindan_friend_added'); gate(); }
     else document.getElementById('added').textContent='まだ友だち追加が確認できません（もう一度押す）';
@@ -441,7 +440,6 @@ function friendGate(){
   document.getElementById('back').onclick=()=>{ step--; render(); };
   scrollTo(0,0);
 }
-/* プライベートモード等でログインが完了しなかった：ループさせず、LINEアプリで開き直してもらう */
 function stuckGate(){
   track('shindan_stuck');
   app.innerHTML=`<div class="card" style="text-align:center;align-items:center">${head()}
