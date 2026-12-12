@@ -367,7 +367,8 @@ function buttons(text){
 }
 let isFriend=null, cameBack=false;
 const LIFF_URL='https://liff.line.me/'+LIFF_ID;
-async function checkFriend(){ try{ const r=await liff.getFriendship(); isFriend=!!r.friendFlag; }catch(e){ isFriend=true; } return isFriend; }
+let friendErr=false, friendClicked=false;
+async function checkFriend(){ try{ const r=await liff.getFriendship(); isFriend=!!r.friendFlag; friendErr=false; }catch(e){ friendErr=true; isFriend=false; track('shindan_friend_error',{msg:String(e&&e.message||e).slice(0,80)}); } return isFriend; }
 function track(name,params){ try{ if(window.gtag) gtag('event',name,Object.assign({mode:mode||''},params||{})); }catch(e){} }
 const encAns=()=>encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify({mode,ans})))));
 /* 結果を見られるのは「LINEでログイン済み かつ 公式LINEの友だち」のときだけ */
@@ -399,9 +400,11 @@ function friendGate(){
     <a class="btn primary" id="addFriend" href="https://line.me/R/ti/p/${encodeURIComponent(OA_ID)}">友だち追加する</a>
     <button class="btn ghost" id="added">追加したので結果を見る</button>
     <button class="back" id="back">← 戻る</button></div>`;
-  document.getElementById('addFriend').onclick=()=>track('shindan_friend_click');
+  document.getElementById('addFriend').onclick=()=>{ friendClicked=true; track('shindan_friend_click'); };
   document.getElementById('added').onclick=async()=>{
     await checkFriend();
+    /* 友だち確認そのものがエラーの時だけは、追加ボタンを押していれば通す */
+    if(!isFriend && friendErr && friendClicked){ isFriend=true; }
     if(isFriend){ track('shindan_friend_added'); gate(); }
     else document.getElementById('added').textContent='まだ友だち追加が確認できません（もう一度押す）';
   };
