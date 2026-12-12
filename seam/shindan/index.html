@@ -376,7 +376,9 @@ function unlocked(){ return !!(liffReady && window.liff && liff.isLoggedIn() && 
 function head(){ return `<div class="step">${MODE_LABEL[mode]}</div><h2>診断結果が出ました！</h2>`; }
 function gate(){
   step=qset().length;
-  if(unlocked()){ track('shindan_result'); return result(); }
+  if(unlocked()){ track('shindan_result'); try{ localStorage.removeItem('shindan_pending'); }catch(e){} return result(); }
+  /* 友だち追加でトーク画面に移っても、次に開いた時に結果を出せるよう回答を残す */
+  try{ localStorage.setItem('shindan_pending', JSON.stringify({mode,ans,t:Date.now()})); }catch(e){}
   if(liffReady && liff.isLoggedIn() && isFriend===false) return friendGate();
   if(!liffReady || cameBack) return stuckGate();
   track('shindan_gate');
@@ -426,7 +428,7 @@ function boot(){
   let pend=null;
   /* LINEから戻ってきた時・LINEアプリで開き直した時は、URLの r に回答が入っている */
   try{ const r=new URLSearchParams(location.search).get('r'); if(r){ pend=JSON.parse(decodeURIComponent(escape(atob(r)))); cameBack=!(liffReady && liff.isInClient()); } }catch(e){}
-  if(!pend){ try{ pend=JSON.parse(localStorage.getItem('shindan_pending')||'null'); }catch(e){} if(pend && !unlocked()) pend=null; }
+  if(!pend){ try{ pend=JSON.parse(localStorage.getItem('shindan_pending')||'null'); }catch(e){} if(pend && (!unlocked() || (pend.t && Date.now()-pend.t>3*864e5))) pend=null; }
   if(pend){
     try{ localStorage.removeItem('shindan_pending'); }catch(e){}
     mode=pend.mode; ans=pend.ans||{};
